@@ -1,0 +1,255 @@
+{
+  "duration_sec": 12,
+  "ts": {
+    "sample_count": 12,
+    "cpu_millicores": {
+      "avg": 12.93,
+      "min": 5.44,
+      "max": 40.31,
+      "p95": 40.31
+    },
+    "throttled_pct": {
+      "avg": 0,
+      "max": 0
+    },
+    "ram_mib": {
+      "avg": 46.23,
+      "min": 45.64,
+      "max": 46.64
+    },
+    "ram_anon_mib": {
+      "avg": 42.46,
+      "max": 42.63
+    },
+    "samples": [
+      {
+        "ts": 1797621067301,
+        "cpu_millicores": 9.69,
+        "throttled_pct": 0,
+        "ram_mib": 45.64,
+        "ram_anon_mib": 41.78,
+        "ram_peak_mib": 45.99
+      },
+      {
+        "ts": 1797621068308,
+        "cpu_millicores": 11.31,
+        "throttled_pct": 0,
+        "ram_mib": 45.92,
+        "ram_anon_mib": 42.38,
+        "ram_peak_mib": 46.53
+      },
+      {
+        "ts": 1797621069306,
+        "cpu_millicores": 40.31,
+        "throttled_pct": 0,
+        "ram_mib": 46.19,
+        "ram_anon_mib": 42.6,
+        "ram_peak_mib": 47.87
+      },
+      {
+        "ts": 1797621070308,
+        "cpu_millicores": 13.77,
+        "throttled_pct": 0,
+        "ram_mib": 46.05,
+        "ram_anon_mib": 42.44,
+        "ram_peak_mib": 47.87
+      },
+      {
+        "ts": 1797621071308,
+        "cpu_millicores": 14.79,
+        "throttled_pct": 0,
+        "ram_mib": 46.11,
+        "ram_anon_mib": 42.44,
+        "ram_peak_mib": 47.87
+      },
+      {
+        "ts": 1797621072310,
+        "cpu_millicores": 5.44,
+        "throttled_pct": 0,
+        "ram_mib": 46.39,
+        "ram_anon_mib": 42.44,
+        "ram_peak_mib": 47.87
+      },
+      {
+        "ts": 1797621073312,
+        "cpu_millicores": 12.47,
+        "throttled_pct": 0,
+        "ram_mib": 46.16,
+        "ram_anon_mib": 42.49,
+        "ram_peak_mib": 47.87
+      },
+      {
+        "ts": 1797621074313,
+        "cpu_millicores": 9.84,
+        "throttled_pct": 0,
+        "ram_mib": 46.64,
+        "ram_anon_mib": 42.49,
+        "ram_peak_mib": 47.87
+      },
+      {
+        "ts": 1797621075314,
+        "cpu_millicores": 11.63,
+        "throttled_pct": 0,
+        "ram_mib": 46.51,
+        "ram_anon_mib": 42.53,
+        "ram_peak_mib": 47.87
+      },
+      {
+        "ts": 1797621076315,
+        "cpu_millicores": 10.68,
+        "throttled_pct": 0,
+        "ram_mib": 46.28,
+        "ram_anon_mib": 42.62,
+        "ram_peak_mib": 47.87
+      },
+      {
+        "ts": 1797621077315,
+        "cpu_millicores": 6.53,
+        "throttled_pct": 0,
+        "ram_mib": 46.55,
+        "ram_anon_mib": 42.63,
+        "ram_peak_mib": 47.87
+      },
+      {
+        "ts": 1797621078315,
+        "cpu_millicores": 8.67,
+        "throttled_pct": 0,
+        "ram_mib": 46.31,
+        "ram_anon_mib": 42.63,
+        "ram_peak_mib": 47.87
+      }
+    ]
+  },
+  "go": {
+    "sample_count": 12,
+    "cpu_millicores": {
+      "avg": 9.62,
+      "min": 3.7,
+      "max": 32.77,
+      "p95": 32.77
+    },
+    "throttled_pct": {
+      "avg": 0,
+      "max": 0
+    },
+    "ram_mib": {
+      "avg": 42.7,
+      "min": 41.56,
+      "max": 43.61
+    },
+    "ram_anon_mib": {
+      "avg": 38.77,
+      "max": 39.43
+    },
+    "samples": [
+      {
+        "ts": 1797621067322,
+        "cpu_millicores": 32.77,
+        "throttled_pct": 0,
+        "ram_mib": 41.56,
+        "ram_anon_mib": 37.67,
+        "ram_peak_mib": 45.64
+      },
+      {
+        "ts": 1797621068324,
+        "cpu_millicores": 13.17,
+        "throttled_pct": 0,
+        "ram_mib": 41.9,
+        "ram_anon_mib": 38.32,
+        "ram_peak_mib": 45.64
+      },
+      {
+        "ts": 1797621069328,
+        "cpu_millicores": 9.91,
+        "throttled_pct": 0,
+        "ram_mib": 42.36,
+        "ram_anon_mib": 38.34,
+        "ram_peak_mib": 45.64
+      },
+      {
+        "ts": 1797621070328,
+        "cpu_millicores": 6.91,
+        "throttled_pct": 0,
+        "ram_mib": 42.13,
+        "ram_anon_mib": 38.34,
+        "ram_peak_mib": 45.64
+      },
+      {
+        "ts": 1797621071334,
+        "cpu_millicores": 3.7,
+        "throttled_pct": 0,
+        "ram_mib": 42.33,
+        "ram_anon_mib": 38.56,
+        "ram_peak_mib": 45.64
+      },
+      {
+        "ts": 1797621072336,
+        "cpu_millicores": 9.41,
+        "throttled_pct": 0,
+        "ram_mib": 42.59,
+        "ram_anon_mib": 38.78,
+        "ram_peak_mib": 45.64
+      },
+      {
+        "ts": 1797621073338,
+        "cpu_millicores": 6.31,
+        "throttled_pct": 0,
+        "ram_mib": 42.82,
+        "ram_anon_mib": 38.79,
+        "ram_peak_mib": 45.64
+      },
+      {
+        "ts": 1797621074340,
+        "cpu_millicores": 11.42,
+        "throttled_pct": 0,
+        "ram_mib": 43.3,
+        "ram_anon_mib": 39.14,
+        "ram_peak_mib": 45.64
+      },
+      {
+        "ts": 1797621075341,
+        "cpu_millicores": 6.08,
+        "throttled_pct": 0,
+        "ram_mib": 42.98,
+        "ram_anon_mib": 39.17,
+        "ram_peak_mib": 45.64
+      },
+      {
+        "ts": 1797621076343,
+        "cpu_millicores": 6.59,
+        "throttled_pct": 0,
+        "ram_mib": 43.54,
+        "ram_anon_mib": 39.33,
+        "ram_peak_mib": 45.64
+      },
+      {
+        "ts": 1797621077342,
+        "cpu_millicores": 4.64,
+        "throttled_pct": 0,
+        "ram_mib": 43.26,
+        "ram_anon_mib": 39.43,
+        "ram_peak_mib": 45.64
+      },
+      {
+        "ts": 1797621078343,
+        "cpu_millicores": 4.47,
+        "throttled_pct": 0,
+        "ram_mib": 43.61,
+        "ram_anon_mib": 39.43,
+        "ram_peak_mib": 45.64
+      }
+    ]
+  },
+  "kubectl_top": {
+    "go": {
+      "pod": "nextjs-go-d5b8fbb6c-vh2sz",
+      "cpu": "36m",
+      "memory": "42Mi"
+    },
+    "ts": {
+      "pod": "nextjs-ts-dfb6f6655-xj9t7",
+      "cpu": "14m",
+      "memory": "46Mi"
+    }
+  }
+}

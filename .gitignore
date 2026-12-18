@@ -1,0 +1,5 @@
+node_modules/
+.next/
+scripts/loadgen/loadgen
+.DS_Store
+*.log

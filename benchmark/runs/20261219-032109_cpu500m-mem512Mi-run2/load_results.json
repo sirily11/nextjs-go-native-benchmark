@@ -1,0 +1,5793 @@
+{
+  "ts": {
+    "sweep": {
+      "simple": [
+        {
+          "concurrency": 1,
+          "load": {
+            "url": "http://192.168.64.2:3001/api/simple?name=benchmark",
+            "mode": "simple",
+            "concurrency": 1,
+            "duration_sec": 6,
+            "total_requests": 1112,
+            "success_requests": 1112,
+            "error_requests": 0,
+            "timeout_requests": 0,
+            "error_rate_pct": 0,
+            "rps": 185.321,
+            "success_rps": 185.321,
+            "bytes_read": 95632,
+            "throughput_mb_s": 0.015,
+            "latency_ms": {
+              "min": 0.473,
+              "mean": 3.313,
+              "p50": 1.166,
+              "p90": 6.581,
+              "p95": 13.053,
+              "p99": 32.557,
+              "max": 75.864
+            },
+            "status_codes": {
+              "200": 1112
+            }
+          },
+          "resources": {
+            "sample_count": 6,
+            "cpu_millicores": {
+              "avg": 497.35,
+              "min": 482.75,
+              "max": 505.55,
+              "p95": 505.55
+            },
+            "throttled_pct": {
+              "avg": 23.93,
+              "max": 37.05
+            },
+            "ram_mib": {
+              "avg": 60.92,
+              "min": 59.87,
+              "max": 61.95
+            },
+            "ram_anon_mib": {
+              "avg": 55.7,
+              "max": 56.61
+            },
+            "samples": [
+              {
+                "ts": 1797621722360,
+                "cpu_millicores": 499.66,
+                "throttled_pct": 8.64,
+                "ram_mib": 59.87,
+                "ram_anon_mib": 54.42,
+                "ram_peak_mib": 60.48
+              },
+              {
+                "ts": 1797621723362,
+                "cpu_millicores": 495.33,
+                "throttled_pct": 19.21,
+                "ram_mib": 61.95,
+                "ram_anon_mib": 56.61,
+                "ram_peak_mib": 62.11
+              },
+              {
+                "ts": 1797621724363,
+                "cpu_millicores": 482.75,
+                "throttled_pct": 16.88,
+                "ram_mib": 61.65,
+                "ram_anon_mib": 56.41,
+                "ram_peak_mib": 63.65
+              },
+              {
+                "ts": 1797621725363,
+                "cpu_millicores": 503.33,
+                "throttled_pct": 30.48,
+                "ram_mib": 60.79,
+                "ram_anon_mib": 55.72,
+                "ram_peak_mib": 63.65
+              },
+              {
+                "ts": 1797621726364,
+                "cpu_millicores": 505.55,
+                "throttled_pct": 37.05,
+                "ram_mib": 60.12,
+                "ram_anon_mib": 54.83,
+                "ram_peak_mib": 63.67
+              },
+              {
+                "ts": 1797621727366,
+                "cpu_millicores": 497.45,
+                "throttled_pct": 31.32,
+                "ram_mib": 61.13,
+                "ram_anon_mib": 56.23,
+                "ram_peak_mib": 64.28
+              }
+            ]
+          },
+          "pod_restarted": false
+        },
+        {
+          "concurrency": 10,
+          "load": {
+            "url": "http://192.168.64.2:3001/api/simple?name=benchmark",
+            "mode": "simple",
+            "concurrency": 10,
+            "duration_sec": 6.004,
+            "total_requests": 2285,
+            "success_requests": 2285,
+            "error_requests": 0,
+            "timeout_requests": 0,
+            "error_rate_pct": 0,
+            "rps": 380.581,
+            "success_rps": 380.581,
+            "bytes_read": 196510,
+            "throughput_mb_s": 0.031,
+            "latency_ms": {
+              "min": 0.759,
+              "mean": 10.111,
+              "p50": 2.963,
+              "p90": 37.061,
+              "p95": 44.567,
+              "p99": 81.708,
+              "max": 180.031
+            },
+            "status_codes": {
+              "200": 2285
+            }
+          },
+          "resources": {
+            "sample_count": 6,
+            "cpu_millicores": {
+              "avg": 495.38,
+              "min": 482.44,
+              "max": 505.61,
+              "p95": 505.61
+            },
+            "throttled_pct": {
+              "avg": 59.87,
+              "max": 74.68
+            },
+            "ram_mib": {
+              "avg": 73.73,
+              "min": 71.19,
+              "max": 76.75
+            },
+            "ram_anon_mib": {
+              "avg": 67.81,
+              "max": 70.77
+            },
+            "samples": [
+              {
+                "ts": 1797621731621,
+                "cpu_millicores": 495.33,
+                "throttled_pct": 74.68,
+                "ram_mib": 71.19,
+                "ram_anon_mib": 65.3,
+                "ram_peak_mib": 72.88
+              },
+              {
+                "ts": 1797621732621,
+                "cpu_millicores": 491.74,
+                "throttled_pct": 51.28,
+                "ram_mib": 73.19,
+                "ram_anon_mib": 67.2,
+                "ram_peak_mib": 74.28
+              },
+              {
+                "ts": 1797621733620,
+                "cpu_millicores": 505.61,
+                "throttled_pct": 63.08,
+                "ram_mib": 73.66,
+                "ram_anon_mib": 67.36,
+                "ram_peak_mib": 77.05
+              },
+              {
+                "ts": 1797621734622,
+                "cpu_millicores": 494.24,
+                "throttled_pct": 53.8,
+                "ram_mib": 72.82,
+                "ram_anon_mib": 67.1,
+                "ram_peak_mib": 77.05
+              },
+              {
+                "ts": 1797621735623,
+                "cpu_millicores": 502.91,
+                "throttled_pct": 62.66,
+                "ram_mib": 76.75,
+                "ram_anon_mib": 70.77,
+                "ram_peak_mib": 79.11
+              },
+              {
+                "ts": 1797621736656,
+                "cpu_millicores": 482.44,
+                "throttled_pct": 53.7,
+                "ram_mib": 74.79,
+                "ram_anon_mib": 69.11,
+                "ram_peak_mib": 79.11
+              }
+            ]
+          },
+          "pod_restarted": false
+        },
+        {
+          "concurrency": 25,
+          "load": {
+            "url": "http://192.168.64.2:3001/api/simple?name=benchmark",
+            "mode": "simple",
+            "concurrency": 25,
+            "duration_sec": 6.036,
+            "total_requests": 2586,
+            "success_requests": 2586,
+            "error_requests": 0,
+            "timeout_requests": 0,
+            "error_rate_pct": 0,
+            "rps": 428.439,
+            "success_rps": 428.439,
+            "bytes_read": 222396,
+            "throughput_mb_s": 0.035,
+            "latency_ms": {
+              "min": 1.477,
+              "mean": 22.976,
+              "p50": 7.161,
+              "p90": 65.701,
+              "p95": 79.148,
+              "p99": 104.467,
+              "max": 228.311
+            },
+            "status_codes": {
+              "200": 2586
+            }
+          },
+          "resources": {
+            "sample_count": 6,
+            "cpu_millicores": {
+              "avg": 497.32,
+              "min": 491.15,
+              "max": 501.6,
+              "p95": 501.6
+            },
+            "throttled_pct": {
+              "avg": 25.68,
+              "max": 31.06
+            },
+            "ram_mib": {
+              "avg": 86.78,
+              "min": 85.02,
+              "max": 87.72
+            },
+            "ram_anon_mib": {
+              "avg": 80.03,
+              "max": 80.91
+            },
+            "samples": [
+              {
+                "ts": 1797621740166,
+                "cpu_millicores": 494.88,
+                "throttled_pct": 27.01,
+                "ram_mib": 85.02,
+                "ram_anon_mib": 78.29,
+                "ram_peak_mib": 86.04
+              },
+              {
+                "ts": 1797621741166,
+                "cpu_millicores": 496.52,
+                "throttled_pct": 25.38,
+                "ram_mib": 86.06,
+                "ram_anon_mib": 79.39,
+                "ram_peak_mib": 88.64
+              },
+              {
+                "ts": 1797621742168,
+                "cpu_millicores": 500.44,
+                "throttled_pct": 30.41,
+                "ram_mib": 87.3,
+                "ram_anon_mib": 80.46,
+                "ram_peak_mib": 92.06
+              },
+              {
+                "ts": 1797621743169,
+                "cpu_millicores": 501.6,
+                "throttled_pct": 31.06,
+                "ram_mib": 86.91,
+                "ram_anon_mib": 80.27,
+                "ram_peak_mib": 93.9
+              },
+              {
+                "ts": 1797621744169,
+                "cpu_millicores": 499.36,
+                "throttled_pct": 19,
+                "ram_mib": 87.72,
+                "ram_anon_mib": 80.91,
+                "ram_peak_mib": 93.9
+              },
+              {
+                "ts": 1797621745169,
+                "cpu_millicores": 491.15,
+                "throttled_pct": 21.21,
+                "ram_mib": 87.66,
+                "ram_anon_mib": 80.89,
+                "ram_peak_mib": 94.04
+              }
+            ]
+          },
+          "pod_restarted": false
+        },
+        {
+          "concurrency": 50,
+          "load": {
+            "url": "http://192.168.64.2:3001/api/simple?name=benchmark",
+            "mode": "simple",
+            "concurrency": 50,
+            "duration_sec": 6.038,
+            "total_requests": 2735,
+            "success_requests": 2735,
+            "error_requests": 0,
+            "timeout_requests": 0,
+            "error_rate_pct": 0,
+            "rps": 452.94,
+            "success_rps": 452.94,
+            "bytes_read": 235210,
+            "throughput_mb_s": 0.037,
+            "latency_ms": {
+              "min": 0.544,
+              "mean": 47.223,
+              "p50": 29.41,
+              "p90": 90.351,
+              "p95": 95.626,
+              "p99": 186.466,
+              "max": 847.391
+            },
+            "status_codes": {
+              "200": 2735
+            }
+          },
+          "resources": {
+            "sample_count": 6,
+            "cpu_millicores": {
+              "avg": 494.65,
+              "min": 484.2,
+              "max": 509.63,
+              "p95": 509.63
+            },
+            "throttled_pct": {
+              "avg": 31.89,
+              "max": 43.5
+            },
+            "ram_mib": {
+              "avg": 101.15,
+              "min": 93.59,
+              "max": 103.31
+            },
+            "ram_anon_mib": {
+              "avg": 93.24,
+              "max": 95.38
+            },
+            "samples": [
+              {
+                "ts": 1797621748676,
+                "cpu_millicores": 493.14,
+                "throttled_pct": 43.5,
+                "ram_mib": 93.59,
+                "ram_anon_mib": 86,
+                "ram_peak_mib": 96.2
+              },
+              {
+                "ts": 1797621749678,
+                "cpu_millicores": 499.58,
+                "throttled_pct": 27.56,
+                "ram_mib": 101.29,
+                "ram_anon_mib": 93.7,
+                "ram_peak_mib": 101.71
+              },
+              {
+                "ts": 1797621750679,
+                "cpu_millicores": 494.45,
+                "throttled_pct": 30.23,
+                "ram_mib": 102.98,
+                "ram_anon_mib": 94.98,
+                "ram_peak_mib": 104.26
+              },
+              {
+                "ts": 1797621751680,
+                "cpu_millicores": 486.92,
+                "throttled_pct": 31.25,
+                "ram_mib": 102.82,
+                "ram_anon_mib": 94.67,
+                "ram_peak_mib": 109.83
+              },
+              {
+                "ts": 1797621752680,
+                "cpu_millicores": 509.63,
+                "throttled_pct": 31.9,
+                "ram_mib": 103.31,
+                "ram_anon_mib": 95.38,
+                "ram_peak_mib": 109.83
+              },
+              {
+                "ts": 1797621753681,
+                "cpu_millicores": 484.2,
+                "throttled_pct": 26.91,
+                "ram_mib": 102.93,
+                "ram_anon_mib": 94.73,
+                "ram_peak_mib": 109.83
+              }
+            ]
+          },
+          "pod_restarted": false
+        },
+        {
+          "concurrency": 100,
+          "load": {
+            "url": "http://192.168.64.2:3001/api/simple?name=benchmark",
+            "mode": "simple",
+            "concurrency": 100,
+            "duration_sec": 6.126,
+            "total_requests": 2330,
+            "success_requests": 2330,
+            "error_requests": 0,
+            "timeout_requests": 0,
+            "error_rate_pct": 0,
+            "rps": 380.351,
+            "success_rps": 380.351,
+            "bytes_read": 200380,
+            "throughput_mb_s": 0.031,
+            "latency_ms": {
+              "min": 0.959,
+              "mean": 126.642,
+              "p50": 94.785,
+              "p90": 200.781,
+              "p95": 282.142,
+              "p99": 1481.224,
+              "max": 2826.189
+            },
+            "status_codes": {
+              "200": 2330
+            }
+          },
+          "resources": {
+            "sample_count": 7,
+            "cpu_millicores": {
+              "avg": 496.57,
+              "min": 479.18,
+              "max": 529.97,
+              "p95": 529.97
+            },
+            "throttled_pct": {
+              "avg": 69.78,
+              "max": 100
+            },
+            "ram_mib": {
+              "avg": 117.73,
+              "min": 104.98,
+              "max": 124.76
+            },
+            "ram_anon_mib": {
+              "avg": 108.89,
+              "max": 115.67
+            },
+            "samples": [
+              {
+                "ts": 1797621757274,
+                "cpu_millicores": 490.27,
+                "throttled_pct": 44.41,
+                "ram_mib": 104.98,
+                "ram_anon_mib": 96.52,
+                "ram_peak_mib": 110.23
+              },
+              {
+                "ts": 1797621758303,
+                "cpu_millicores": 493.61,
+                "throttled_pct": 75.03,
+                "ram_mib": 115.34,
+                "ram_anon_mib": 106.9,
+                "ram_peak_mib": 119.83
+              },
+              {
+                "ts": 1797621759303,
+                "cpu_millicores": 491.21,
+                "throttled_pct": 77.29,
+                "ram_mib": 120.01,
+                "ram_anon_mib": 111.29,
+                "ram_peak_mib": 120.36
+              },
+              {
+                "ts": 1797621760304,
+                "cpu_millicores": 506.56,
+                "throttled_pct": 100,
+                "ram_mib": 124.25,
+                "ram_anon_mib": 114.93,
+                "ram_peak_mib": 129.53
+              },
+              {
+                "ts": 1797621761306,
+                "cpu_millicores": 485.22,
+                "throttled_pct": 59.09,
+                "ram_mib": 124,
+                "ram_anon_mib": 115.18,
+                "ram_peak_mib": 129.53
+              },
+              {
+                "ts": 1797621762306,
+                "cpu_millicores": 529.97,
+                "throttled_pct": 62.74,
+                "ram_mib": 124.76,
+                "ram_anon_mib": 115.67,
+                "ram_peak_mib": 129.53
+              },
+              {
+                "ts": 1797621763306,
+                "cpu_millicores": 479.18,
+                "throttled_pct": 69.87,
+                "ram_mib": 110.76,
+                "ram_anon_mib": 101.72,
+                "ram_peak_mib": 129.53
+              }
+            ]
+          },
+          "pod_restarted": false
+        },
+        {
+          "concurrency": 200,
+          "load": {
+            "url": "http://192.168.64.2:3001/api/simple?name=benchmark",
+            "mode": "simple",
+            "concurrency": 200,
+            "duration_sec": 6.782,
+            "total_requests": 1756,
+            "success_requests": 1654,
+            "error_requests": 102,
+            "timeout_requests": 100,
+            "error_rate_pct": 5.809,
+            "rps": 258.926,
+            "success_rps": 243.886,
+            "bytes_read": 142330,
+            "throughput_mb_s": 0.02,
+            "latency_ms": {
+              "min": 1.82,
+              "mean": 293.843,
+              "p50": 133.112,
+              "p90": 478.804,
+              "p95": 1684.947,
+              "p99": 2969.939,
+              "max": 4588.734
+            },
+            "status_codes": {
+              "200": 1656,
+              "408": 100
+            }
+          },
+          "resources": {
+            "sample_count": 7,
+            "cpu_millicores": {
+              "avg": 498.11,
+              "min": 474.26,
+              "max": 515.99,
+              "p95": 515.99
+            },
+            "throttled_pct": {
+              "avg": 65.45,
+              "max": 89.82
+            },
+            "ram_mib": {
+              "avg": 127.81,
+              "min": 115.17,
+              "max": 134.08
+            },
+            "ram_anon_mib": {
+              "avg": 118.15,
+              "max": 124.16
+            },
+            "samples": [
+              {
+                "ts": 1797621766010,
+                "cpu_millicores": 487,
+                "throttled_pct": 52.32,
+                "ram_mib": 115.17,
+                "ram_anon_mib": 105.96,
+                "ram_peak_mib": 129.53
+              },
+              {
+                "ts": 1797621767012,
+                "cpu_millicores": 503.18,
+                "throttled_pct": 60.69,
+                "ram_mib": 123.17,
+                "ram_anon_mib": 113.48,
+                "ram_peak_mib": 129.53
+              },
+              {
+                "ts": 1797621768013,
+                "cpu_millicores": 515.99,
+                "throttled_pct": 59.63,
+                "ram_mib": 126.61,
+                "ram_anon_mib": 117.02,
+                "ram_peak_mib": 129.53
+              },
+              {
+                "ts": 1797621769066,
+                "cpu_millicores": 474.26,
+                "throttled_pct": 43.2,
+                "ram_mib": 129.76,
+                "ram_anon_mib": 120.22,
+                "ram_peak_mib": 129.88
+              },
+              {
+                "ts": 1797621770068,
+                "cpu_millicores": 510.84,
+                "throttled_pct": 89.82,
+                "ram_mib": 131.94,
+                "ram_anon_mib": 122.16,
+                "ram_peak_mib": 133.25
+              },
+              {
+                "ts": 1797621771069,
+                "cpu_millicores": 497.81,
+                "throttled_pct": 80.74,
+                "ram_mib": 133.96,
+                "ram_anon_mib": 124.07,
+                "ram_peak_mib": 133.98
+              },
+              {
+                "ts": 1797621772071,
+                "cpu_millicores": 497.66,
+                "throttled_pct": 71.77,
+                "ram_mib": 134.08,
+                "ram_anon_mib": 124.16,
+                "ram_peak_mib": 140.52
+              }
+            ]
+          },
+          "pod_restarted": false
+        },
+        {
+          "concurrency": 400,
+          "load": {
+            "url": "http://192.168.64.2:3001/api/simple?name=benchmark",
+            "mode": "simple",
+            "concurrency": 400,
+            "duration_sec": 7.143,
+            "total_requests": 2659,
+            "success_requests": 2373,
+            "error_requests": 286,
+            "timeout_requests": 284,
+            "error_rate_pct": 10.756,
+            "rps": 372.27,
+            "success_rps": 332.229,
+            "bytes_read": 204164,
+            "throughput_mb_s": 0.027,
+            "latency_ms": {
+              "min": 0.995,
+              "mean": 369.67,
+              "p50": 97.985,
+              "p90": 1733.672,
+              "p95": 1890.506,
+              "p99": 2567.48,
+              "max": 4470.33
+            },
+            "status_codes": {
+              "200": 2375,
+              "408": 284
+            }
+          },
+          "resources": {
+            "sample_count": 8,
+            "cpu_millicores": {
+              "avg": 495.13,
+              "min": 458.19,
+              "max": 549.37,
+              "p95": 549.37
+            },
+            "throttled_pct": {
+              "avg": 49.45,
+              "max": 72.01
+            },
+            "ram_mib": {
+              "avg": 138.41,
+              "min": 127.14,
+              "max": 148.85
+            },
+            "ram_anon_mib": {
+              "avg": 127.7,
+              "max": 137.87
+            },
+            "samples": [
+              {
+                "ts": 1797621775471,
+                "cpu_millicores": 489.82,
+                "throttled_pct": 40.7,
+                "ram_mib": 127.14,
+                "ram_anon_mib": 117.21,
+                "ram_peak_mib": 140.52
+              },
+              {
+                "ts": 1797621776473,
+                "cpu_millicores": 493.01,
+                "throttled_pct": 42.89,
+                "ram_mib": 136.82,
+                "ram_anon_mib": 126.28,
+                "ram_peak_mib": 140.52
+              },
+              {
+                "ts": 1797621777473,
+                "cpu_millicores": 549.37,
+                "throttled_pct": 72.01,
+                "ram_mib": 141.33,
+                "ram_anon_mib": 131.34,
+                "ram_peak_mib": 142.4
+              },
+              {
+                "ts": 1797621778475,
+                "cpu_millicores": 458.19,
+                "throttled_pct": 47.22,
+                "ram_mib": 145.33,
+                "ram_anon_mib": 134.4,
+                "ram_peak_mib": 145.76
+              },
+              {
+                "ts": 1797621779482,
+                "cpu_millicores": 484.1,
+                "throttled_pct": 49.26,
+                "ram_mib": 147.27,
+                "ram_anon_mib": 136.87,
+                "ram_peak_mib": 147.79
+              },
+              {
+                "ts": 1797621780481,
+                "cpu_millicores": 496.64,
+                "throttled_pct": 60.3,
+                "ram_mib": 148.85,
+                "ram_anon_mib": 137.87,
+                "ram_peak_mib": 149.15
+              },
+              {
+                "ts": 1797621781481,
+                "cpu_millicores": 490.54,
+                "throttled_pct": 41.6,
+                "ram_mib": 130.05,
+                "ram_anon_mib": 119.04,
+                "ram_peak_mib": 152.48
+              },
+              {
+                "ts": 1797621782483,
+                "cpu_millicores": 499.35,
+                "throttled_pct": 41.61,
+                "ram_mib": 130.5,
+                "ram_anon_mib": 118.63,
+                "ram_peak_mib": 152.48
+              }
+            ]
+          },
+          "pod_restarted": false
+        }
+      ],
+      "medium": [
+        {
+          "concurrency": 1,
+          "load": {
+            "url": "http://192.168.64.2:3001/api/medium",
+            "mode": "medium",
+            "concurrency": 1,
+            "duration_sec": 6.008,
+            "total_requests": 2271,
+            "success_requests": 2271,
+            "error_requests": 0,
+            "timeout_requests": 0,
+            "error_rate_pct": 0,
+            "rps": 377.994,
+            "success_rps": 377.994,
+            "bytes_read": 3472359,
+            "throughput_mb_s": 0.551,
+            "latency_ms": {
+              "min": 0.515,
+              "mean": 1.345,
+              "p50": 0.84,
+              "p90": 1.164,
+              "p95": 1.381,
+              "p99": 26.633,
+              "max": 60.985
+            },
+            "status_codes": {
+              "200": 2271
+            }
+          },
+          "resources": {
+            "sample_count": 6,
+            "cpu_millicores": {
+              "avg": 497.44,
+              "min": 486.78,
+              "max": 501.9,
+              "p95": 501.9
+            },
+            "throttled_pct": {
+              "avg": 40.62,
+              "max": 47.45
+            },
+            "ram_mib": {
+              "avg": 150.6,
+              "min": 150.05,
+              "max": 151.36
+            },
+            "ram_anon_mib": {
+              "avg": 138.63,
+              "max": 139.55
+            },
+            "samples": [
+              {
+                "ts": 1797621805469,
+                "cpu_millicores": 498.13,
+                "throttled_pct": 36.82,
+                "ram_mib": 150.48,
+                "ram_anon_mib": 138.43,
+                "ram_peak_mib": 163.47
+              },
+              {
+                "ts": 1797621806471,
+                "cpu_millicores": 498.16,
+                "throttled_pct": 35.12,
+                "ram_mib": 150.69,
+                "ram_anon_mib": 138.52,
+                "ram_peak_mib": 163.47
+              },
+              {
+                "ts": 1797621807471,
+                "cpu_millicores": 501.9,
+                "throttled_pct": 47.45,
+                "ram_mib": 150.24,
+                "ram_anon_mib": 138.45,
+                "ram_peak_mib": 163.47
+              },
+              {
+                "ts": 1797621808473,
+                "cpu_millicores": 499.2,
+                "throttled_pct": 47.2,
+                "ram_mib": 150.81,
+                "ram_anon_mib": 138.81,
+                "ram_peak_mib": 163.47
+              },
+              {
+                "ts": 1797621809501,
+                "cpu_millicores": 486.78,
+                "throttled_pct": 35.17,
+                "ram_mib": 151.36,
+                "ram_anon_mib": 139.55,
+                "ram_peak_mib": 163.47
+              },
+              {
+                "ts": 1797621810501,
+                "cpu_millicores": 500.45,
+                "throttled_pct": 41.98,
+                "ram_mib": 150.05,
+                "ram_anon_mib": 138.05,
+                "ram_peak_mib": 163.47
+              }
+            ]
+          },
+          "pod_restarted": false
+        },
+        {
+          "concurrency": 5,
+          "load": {
+            "url": "http://192.168.64.2:3001/api/medium",
+            "mode": "medium",
+            "concurrency": 5,
+            "duration_sec": 6.003,
+            "total_requests": 2286,
+            "success_requests": 2286,
+            "error_requests": 0,
+            "timeout_requests": 0,
+            "error_rate_pct": 0,
+            "rps": 380.799,
+            "success_rps": 380.799,
+            "bytes_read": 3495294,
+            "throughput_mb_s": 0.555,
+            "latency_ms": {
+              "min": 0.585,
+              "mean": 6.522,
+              "p50": 2.16,
+              "p90": 30.577,
+              "p95": 36.317,
+              "p99": 52.292,
+              "max": 90.256
+            },
+            "status_codes": {
+              "200": 2286
+            }
+          },
+          "resources": {
+            "sample_count": 6,
+            "cpu_millicores": {
+              "avg": 501.02,
+              "min": 492.83,
+              "max": 517.15,
+              "p95": 517.15
+            },
+            "throttled_pct": {
+              "avg": 53.32,
+              "max": 68.03
+            },
+            "ram_mib": {
+              "avg": 159.39,
+              "min": 158.1,
+              "max": 160.68
+            },
+            "ram_anon_mib": {
+              "avg": 146.49,
+              "max": 148.03
+            },
+            "samples": [
+              {
+                "ts": 1797621814117,
+                "cpu_millicores": 492.83,
+                "throttled_pct": 52.17,
+                "ram_mib": 158.1,
+                "ram_anon_mib": 145.23,
+                "ram_peak_mib": 165.39
+              },
+              {
+                "ts": 1797621815118,
+                "cpu_millicores": 493.45,
+                "throttled_pct": 62.61,
+                "ram_mib": 159.02,
+                "ram_anon_mib": 146.17,
+                "ram_peak_mib": 168.22
+              },
+              {
+                "ts": 1797621816118,
+                "cpu_millicores": 500.32,
+                "throttled_pct": 68.03,
+                "ram_mib": 159.16,
+                "ram_anon_mib": 145.93,
+                "ram_peak_mib": 168.36
+              },
+              {
+                "ts": 1797621817119,
+                "cpu_millicores": 504.16,
+                "throttled_pct": 50.97,
+                "ram_mib": 159.56,
+                "ram_anon_mib": 146.55,
+                "ram_peak_mib": 168.36
+              },
+              {
+                "ts": 1797621818121,
+                "cpu_millicores": 498.22,
+                "throttled_pct": 34.71,
+                "ram_mib": 159.85,
+                "ram_anon_mib": 147.06,
+                "ram_peak_mib": 168.36
+              },
+              {
+                "ts": 1797621819121,
+                "cpu_millicores": 517.15,
+                "throttled_pct": 51.41,
+                "ram_mib": 160.68,
+                "ram_anon_mib": 148.03,
+                "ram_peak_mib": 168.36
+              }
+            ]
+          },
+          "pod_restarted": false
+        },
+        {
+          "concurrency": 15,
+          "load": {
+            "url": "http://192.168.64.2:3001/api/medium",
+            "mode": "medium",
+            "concurrency": 15,
+            "duration_sec": 6.039,
+            "total_requests": 2460,
+            "success_requests": 2460,
+            "error_requests": 0,
+            "timeout_requests": 0,
+            "error_rate_pct": 0,
+            "rps": 407.352,
+            "success_rps": 407.352,
+            "bytes_read": 3761340,
+            "throughput_mb_s": 0.594,
+            "latency_ms": {
+              "min": 0.931,
+              "mean": 14.419,
+              "p50": 5.106,
+              "p90": 47.286,
+              "p95": 55.172,
+              "p99": 62.826,
+              "max": 81.019
+            },
+            "status_codes": {
+              "200": 2460
+            }
+          },
+          "resources": {
+            "sample_count": 6,
+            "cpu_millicores": {
+              "avg": 497.73,
+              "min": 489.86,
+              "max": 506.2,
+              "p95": 506.2
+            },
+            "throttled_pct": {
+              "avg": 32.25,
+              "max": 37.94
+            },
+            "ram_mib": {
+              "avg": 170.24,
+              "min": 168.87,
+              "max": 171.12
+            },
+            "ram_anon_mib": {
+              "avg": 156.48,
+              "max": 157.22
+            },
+            "samples": [
+              {
+                "ts": 1797621822712,
+                "cpu_millicores": 489.86,
+                "throttled_pct": 36.9,
+                "ram_mib": 168.87,
+                "ram_anon_mib": 155.38,
+                "ram_peak_mib": 173.59
+              },
+              {
+                "ts": 1797621823712,
+                "cpu_millicores": 505.81,
+                "throttled_pct": 26,
+                "ram_mib": 170.57,
+                "ram_anon_mib": 156.77,
+                "ram_peak_mib": 173.59
+              },
+              {
+                "ts": 1797621824712,
+                "cpu_millicores": 493.98,
+                "throttled_pct": 31.24,
+                "ram_mib": 170.02,
+                "ram_anon_mib": 156.09,
+                "ram_peak_mib": 173.59
+              },
+              {
+                "ts": 1797621825714,
+                "cpu_millicores": 506.2,
+                "throttled_pct": 32.96,
+                "ram_mib": 170.41,
+                "ram_anon_mib": 156.98,
+                "ram_peak_mib": 173.59
+              },
+              {
+                "ts": 1797621826715,
+                "cpu_millicores": 496.98,
+                "throttled_pct": 37.94,
+                "ram_mib": 171.12,
+                "ram_anon_mib": 157.22,
+                "ram_peak_mib": 173.59
+              },
+              {
+                "ts": 1797621827715,
+                "cpu_millicores": 493.56,
+                "throttled_pct": 28.46,
+                "ram_mib": 170.45,
+                "ram_anon_mib": 156.46,
+                "ram_peak_mib": 173.59
+              }
+            ]
+          },
+          "pod_restarted": false
+        },
+        {
+          "concurrency": 30,
+          "load": {
+            "url": "http://192.168.64.2:3001/api/medium",
+            "mode": "medium",
+            "concurrency": 30,
+            "duration_sec": 6.01,
+            "total_requests": 1959,
+            "success_requests": 1959,
+            "error_requests": 0,
+            "timeout_requests": 0,
+            "error_rate_pct": 0,
+            "rps": 325.964,
+            "success_rps": 325.964,
+            "bytes_read": 2995311,
+            "throughput_mb_s": 0.475,
+            "latency_ms": {
+              "min": 2.084,
+              "mean": 41.584,
+              "p50": 10.174,
+              "p90": 92.39,
+              "p95": 116.034,
+              "p99": 282.092,
+              "max": 323.782
+            },
+            "status_codes": {
+              "200": 1959
+            }
+          },
+          "resources": {
+            "sample_count": 6,
+            "cpu_millicores": {
+              "avg": 497.99,
+              "min": 490.51,
+              "max": 501.62,
+              "p95": 501.62
+            },
+            "throttled_pct": {
+              "avg": 96.44,
+              "max": 100
+            },
+            "ram_mib": {
+              "avg": 181.18,
+              "min": 176.93,
+              "max": 183.56
+            },
+            "ram_anon_mib": {
+              "avg": 166.53,
+              "max": 168.85
+            },
+            "samples": [
+              {
+                "ts": 1797621831415,
+                "cpu_millicores": 490.51,
+                "throttled_pct": 100,
+                "ram_mib": 176.93,
+                "ram_anon_mib": 162.76,
+                "ram_peak_mib": 182.02
+              },
+              {
+                "ts": 1797621832416,
+                "cpu_millicores": 501.56,
+                "throttled_pct": 78.66,
+                "ram_mib": 182.46,
+                "ram_anon_mib": 167.66,
+                "ram_peak_mib": 183.59
+              },
+              {
+                "ts": 1797621833416,
+                "cpu_millicores": 495.87,
+                "throttled_pct": 100,
+                "ram_mib": 182.41,
+                "ram_anon_mib": 167.64,
+                "ram_peak_mib": 183.75
+              },
+              {
+                "ts": 1797621834418,
+                "cpu_millicores": 497.23,
+                "throttled_pct": 100,
+                "ram_mib": 183.56,
+                "ram_anon_mib": 168.85,
+                "ram_peak_mib": 186.41
+              },
+              {
+                "ts": 1797621835419,
+                "cpu_millicores": 501.14,
+                "throttled_pct": 100,
+                "ram_mib": 181.78,
+                "ram_anon_mib": 167.3,
+                "ram_peak_mib": 186.41
+              },
+              {
+                "ts": 1797621836421,
+                "cpu_millicores": 501.62,
+                "throttled_pct": 100,
+                "ram_mib": 179.95,
+                "ram_anon_mib": 165,
+                "ram_peak_mib": 186.41
+              }
+            ]
+          },
+          "pod_restarted": false
+        },
+        {
+          "concurrency": 60,
+          "load": {
+            "url": "http://192.168.64.2:3001/api/medium",
+            "mode": "medium",
+            "concurrency": 60,
+            "duration_sec": 6.115,
+            "total_requests": 2445,
+            "success_requests": 2445,
+            "error_requests": 0,
+            "timeout_requests": 0,
+            "error_rate_pct": 0,
+            "rps": 399.863,
+            "success_rps": 399.863,
+            "bytes_read": 3738405,
+            "throughput_mb_s": 0.583,
+            "latency_ms": {
+              "min": 1.715,
+              "mean": 62.291,
+              "p50": 64.383,
+              "p90": 97.193,
+              "p95": 100.469,
+              "p99": 456.999,
+              "max": 1157.629
+            },
+            "status_codes": {
+              "200": 2445
+            }
+          },
+          "resources": {
+            "sample_count": 6,
+            "cpu_millicores": {
+              "avg": 497.8,
+              "min": 489.93,
+              "max": 503.79,
+              "p95": 503.79
+            },
+            "throttled_pct": {
+              "avg": 23.07,
+              "max": 27.52
+            },
+            "ram_mib": {
+              "avg": 194.81,
+              "min": 186.77,
+              "max": 196.93
+            },
+            "ram_anon_mib": {
+              "avg": 178.94,
+              "max": 180.86
+            },
+            "samples": [
+              {
+                "ts": 1797621840074,
+                "cpu_millicores": 495.24,
+                "throttled_pct": 18.37,
+                "ram_mib": 186.77,
+                "ram_anon_mib": 171.59,
+                "ram_peak_mib": 188.7
+              },
+              {
+                "ts": 1797621841075,
+                "cpu_millicores": 502.37,
+                "throttled_pct": 17.36,
+                "ram_mib": 196.64,
+                "ram_anon_mib": 180.51,
+                "ram_peak_mib": 196.64
+              },
+              {
+                "ts": 1797621842075,
+                "cpu_millicores": 503.79,
+                "throttled_pct": 27.51,
+                "ram_mib": 196.48,
+                "ram_anon_mib": 180.86,
+                "ram_peak_mib": 197.75
+              },
+              {
+                "ts": 1797621843076,
+                "cpu_millicores": 493.11,
+                "throttled_pct": 27.52,
+                "ram_mib": 196.93,
+                "ram_anon_mib": 180.86,
+                "ram_peak_mib": 200.13
+              },
+              {
+                "ts": 1797621844078,
+                "cpu_millicores": 502.33,
+                "throttled_pct": 23.11,
+                "ram_mib": 195.91,
+                "ram_anon_mib": 179.95,
+                "ram_peak_mib": 200.13
+              },
+              {
+                "ts": 1797621845079,
+                "cpu_millicores": 489.93,
+                "throttled_pct": 24.57,
+                "ram_mib": 196.11,
+                "ram_anon_mib": 179.86,
+                "ram_peak_mib": 200.13
+              }
+            ]
+          },
+          "pod_restarted": false
+        },
+        {
+          "concurrency": 100,
+          "load": {
+            "url": "http://192.168.64.2:3001/api/medium",
+            "mode": "medium",
+            "concurrency": 100,
+            "duration_sec": 6.336,
+            "total_requests": 1951,
+            "success_requests": 1951,
+            "error_requests": 0,
+            "timeout_requests": 0,
+            "error_rate_pct": 0,
+            "rps": 307.909,
+            "success_rps": 307.909,
+            "bytes_read": 2983079,
+            "throughput_mb_s": 0.449,
+            "latency_ms": {
+              "min": 2.142,
+              "mean": 160.69,
+              "p50": 98.878,
+              "p90": 203.358,
+              "p95": 322.029,
+              "p99": 2283.058,
+              "max": 3692.019
+            },
+            "status_codes": {
+              "200": 1951
+            }
+          },
+          "resources": {
+            "sample_count": 7,
+            "cpu_millicores": {
+              "avg": 499.1,
+              "min": 493.66,
+              "max": 504.12,
+              "p95": 504.12
+            },
+            "throttled_pct": {
+              "avg": 59.8,
+              "max": 72.46
+            },
+            "ram_mib": {
+              "avg": 209.05,
+              "min": 194.95,
+              "max": 215.29
+            },
+            "ram_anon_mib": {
+              "avg": 191.95,
+              "max": 197.76
+            },
+            "samples": [
+              {
+                "ts": 1797621848775,
+                "cpu_millicores": 498.96,
+                "throttled_pct": 43.94,
+                "ram_mib": 194.95,
+                "ram_anon_mib": 178.88,
+                "ram_peak_mib": 200.13
+              },
+              {
+                "ts": 1797621849775,
+                "cpu_millicores": 494.52,
+                "throttled_pct": 48.96,
+                "ram_mib": 203.59,
+                "ram_anon_mib": 186.97,
+                "ram_peak_mib": 204.14
+              },
+              {
+                "ts": 1797621850776,
+                "cpu_millicores": 500.87,
+                "throttled_pct": 60.66,
+                "ram_mib": 208.46,
+                "ram_anon_mib": 191.11,
+                "ram_peak_mib": 208.82
+              },
+              {
+                "ts": 1797621851776,
+                "cpu_millicores": 499.06,
+                "throttled_pct": 68.21,
+                "ram_mib": 211.65,
+                "ram_anon_mib": 194.77,
+                "ram_peak_mib": 213.42
+              },
+              {
+                "ts": 1797621852777,
+                "cpu_millicores": 504.12,
+                "throttled_pct": 52.55,
+                "ram_mib": 214.22,
+                "ram_anon_mib": 196.74,
+                "ram_peak_mib": 214.47
+              },
+              {
+                "ts": 1797621853777,
+                "cpu_millicores": 493.66,
+                "throttled_pct": 72.46,
+                "ram_mib": 215.2,
+                "ram_anon_mib": 197.45,
+                "ram_peak_mib": 215.69
+              },
+              {
+                "ts": 1797621854778,
+                "cpu_millicores": 502.52,
+                "throttled_pct": 71.79,
+                "ram_mib": 215.29,
+                "ram_anon_mib": 197.76,
+                "ram_peak_mib": 217.25
+              }
+            ]
+          },
+          "pod_restarted": false
+        },
+        {
+          "concurrency": 200,
+          "load": {
+            "url": "http://192.168.64.2:3001/api/medium",
+            "mode": "medium",
+            "concurrency": 200,
+            "duration_sec": 6.858,
+            "total_requests": 1888,
+            "success_requests": 1790,
+            "error_requests": 98,
+            "timeout_requests": 96,
+            "error_rate_pct": 5.191,
+            "rps": 275.312,
+            "success_rps": 261.021,
+            "bytes_read": 2738439,
+            "throughput_mb_s": 0.381,
+            "latency_ms": {
+              "min": 2.253,
+              "mean": 281.116,
+              "p50": 109.161,
+              "p90": 283.837,
+              "p95": 1655.75,
+              "p99": 3051.546,
+              "max": 4704.324
+            },
+            "status_codes": {
+              "200": 1792,
+              "408": 96
+            }
+          },
+          "resources": {
+            "sample_count": 7,
+            "cpu_millicores": {
+              "avg": 495.72,
+              "min": 476.17,
+              "max": 504.94,
+              "p95": 504.94
+            },
+            "throttled_pct": {
+              "avg": 29.57,
+              "max": 49.14
+            },
+            "ram_mib": {
+              "avg": 218.57,
+              "min": 207.32,
+              "max": 224.13
+            },
+            "ram_anon_mib": {
+              "avg": 200.69,
+              "max": 205.73
+            },
+            "samples": [
+              {
+                "ts": 1797621857803,
+                "cpu_millicores": 497.37,
+                "throttled_pct": 18.99,
+                "ram_mib": 207.32,
+                "ram_anon_mib": 189.88,
+                "ram_peak_mib": 217.25
+              },
+              {
+                "ts": 1797621858803,
+                "cpu_millicores": 504.94,
+                "throttled_pct": 20.59,
+                "ram_mib": 213.63,
+                "ram_anon_mib": 196.24,
+                "ram_peak_mib": 217.25
+              },
+              {
+                "ts": 1797621859865,
+                "cpu_millicores": 476.17,
+                "throttled_pct": 21.43,
+                "ram_mib": 217.75,
+                "ram_anon_mib": 200.3,
+                "ram_peak_mib": 217.98
+              },
+              {
+                "ts": 1797621860866,
+                "cpu_millicores": 496.2,
+                "throttled_pct": 32.28,
+                "ram_mib": 221.32,
+                "ram_anon_mib": 202.73,
+                "ram_peak_mib": 221.67
+              },
+              {
+                "ts": 1797621861868,
+                "cpu_millicores": 502.45,
+                "throttled_pct": 33.95,
+                "ram_mib": 224.13,
+                "ram_anon_mib": 205.73,
+                "ram_peak_mib": 227.13
+              },
+              {
+                "ts": 1797621862868,
+                "cpu_millicores": 502.57,
+                "throttled_pct": 49.14,
+                "ram_mib": 223.73,
+                "ram_anon_mib": 205.03,
+                "ram_peak_mib": 227.13
+              },
+              {
+                "ts": 1797621863869,
+                "cpu_millicores": 490.34,
+                "throttled_pct": 30.59,
+                "ram_mib": 222.14,
+                "ram_anon_mib": 204.89,
+                "ram_peak_mib": 227.13
+              }
+            ]
+          },
+          "pod_restarted": false
+        }
+      ],
+      "complex": [
+        {
+          "concurrency": 1,
+          "load": {
+            "url": "http://192.168.64.2:3001/api/complex?width=480&height=360&quality=80&blur=2",
+            "mode": "complex",
+            "concurrency": 1,
+            "duration_sec": 8.33,
+            "total_requests": 21,
+            "success_requests": 21,
+            "error_requests": 0,
+            "timeout_requests": 0,
+            "error_rate_pct": 0,
+            "rps": 2.521,
+            "success_rps": 2.521,
+            "bytes_read": 787878,
+            "throughput_mb_s": 0.09,
+            "latency_ms": {
+              "min": 237.521,
+              "mean": 396.477,
+              "p50": 349.472,
+              "p90": 585.603,
+              "p95": 606.834,
+              "p99": 690.259,
+              "max": 690.259
+            },
+            "status_codes": {
+              "200": 21
+            }
+          },
+          "resources": {
+            "sample_count": 9,
+            "cpu_millicores": {
+              "avg": 499.01,
+              "min": 495.44,
+              "max": 504.41,
+              "p95": 504.41
+            },
+            "throttled_pct": {
+              "avg": 59.91,
+              "max": 75.39
+            },
+            "ram_mib": {
+              "avg": 246.04,
+              "min": 239.46,
+              "max": 254.47
+            },
+            "ram_anon_mib": {
+              "avg": 227.11,
+              "max": 235.06
+            },
+            "samples": [
+              {
+                "ts": 1797621887411,
+                "cpu_millicores": 498.81,
+                "throttled_pct": 53.46,
+                "ram_mib": 239.46,
+                "ram_anon_mib": 220.72,
+                "ram_peak_mib": 246.21
+              },
+              {
+                "ts": 1797621888412,
+                "cpu_millicores": 499.29,
+                "throttled_pct": 52.17,
+                "ram_mib": 245.71,
+                "ram_anon_mib": 227.07,
+                "ram_peak_mib": 248.09
+              },
+              {
+                "ts": 1797621889465,
+                "cpu_millicores": 497.62,
+                "throttled_pct": 46.68,
+                "ram_mib": 245.88,
+                "ram_anon_mib": 227.01,
+                "ram_peak_mib": 252.74
+              },
+              {
+                "ts": 1797621890466,
+                "cpu_millicores": 496.53,
+                "throttled_pct": 51.33,
+                "ram_mib": 242.06,
+                "ram_anon_mib": 223.08,
+                "ram_peak_mib": 253.13
+              },
+              {
+                "ts": 1797621891466,
+                "cpu_millicores": 500.53,
+                "throttled_pct": 59.24,
+                "ram_mib": 241.88,
+                "ram_anon_mib": 222.91,
+                "ram_peak_mib": 254.34
+              },
+              {
+                "ts": 1797621892469,
+                "cpu_millicores": 500.06,
+                "throttled_pct": 59.78,
+                "ram_mib": 251.15,
+                "ram_anon_mib": 231.79,
+                "ram_peak_mib": 254.39
+              },
+              {
+                "ts": 1797621893471,
+                "cpu_millicores": 504.41,
+                "throttled_pct": 75.39,
+                "ram_mib": 250.55,
+                "ram_anon_mib": 231.78,
+                "ram_peak_mib": 254.39
+              },
+              {
+                "ts": 1797621894476,
+                "cpu_millicores": 495.44,
+                "throttled_pct": 68.67,
+                "ram_mib": 243.23,
+                "ram_anon_mib": 224.55,
+                "ram_peak_mib": 254.39
+              },
+              {
+                "ts": 1797621895503,
+                "cpu_millicores": 498.39,
+                "throttled_pct": 72.44,
+                "ram_mib": 254.47,
+                "ram_anon_mib": 235.06,
+                "ram_peak_mib": 256.15
+              }
+            ]
+          },
+          "pod_restarted": false
+        },
+        {
+          "concurrency": 2,
+          "load": {
+            "url": "http://192.168.64.2:3001/api/complex?width=480&height=360&quality=80&blur=2",
+            "mode": "complex",
+            "concurrency": 2,
+            "duration_sec": 8.81,
+            "total_requests": 18,
+            "success_requests": 18,
+            "error_requests": 0,
+            "timeout_requests": 0,
+            "error_rate_pct": 0,
+            "rps": 2.043,
+            "success_rps": 2.043,
+            "bytes_read": 675324,
+            "throughput_mb_s": 0.073,
+            "latency_ms": {
+              "min": 366.046,
+              "mean": 955.583,
+              "p50": 1003.114,
+              "p90": 1434.825,
+              "p95": 1693.619,
+              "p99": 1693.619,
+              "max": 1693.619
+            },
+            "status_codes": {
+              "200": 18
+            }
+          },
+          "resources": {
+            "sample_count": 9,
+            "cpu_millicores": {
+              "avg": 497.41,
+              "min": 477.34,
+              "max": 509.12,
+              "p95": 509.12
+            },
+            "throttled_pct": {
+              "avg": 46.33,
+              "max": 56.32
+            },
+            "ram_mib": {
+              "avg": 260.93,
+              "min": 252.6,
+              "max": 265.89
+            },
+            "ram_anon_mib": {
+              "avg": 240.75,
+              "max": 245.7
+            },
+            "samples": [
+              {
+                "ts": 1797621898668,
+                "cpu_millicores": 497.36,
+                "throttled_pct": 34.13,
+                "ram_mib": 252.6,
+                "ram_anon_mib": 232.54,
+                "ram_peak_mib": 264.77
+              },
+              {
+                "ts": 1797621899669,
+                "cpu_millicores": 502.26,
+                "throttled_pct": 50.19,
+                "ram_mib": 263.95,
+                "ram_anon_mib": 243.79,
+                "ram_peak_mib": 268.4
+              },
+              {
+                "ts": 1797621900670,
+                "cpu_millicores": 493.22,
+                "throttled_pct": 32.68,
+                "ram_mib": 265.89,
+                "ram_anon_mib": 245.7,
+                "ram_peak_mib": 268.4
+              },
+              {
+                "ts": 1797621901671,
+                "cpu_millicores": 504.84,
+                "throttled_pct": 50.17,
+                "ram_mib": 261.77,
+                "ram_anon_mib": 241.55,
+                "ram_peak_mib": 268.4
+              },
+              {
+                "ts": 1797621902672,
+                "cpu_millicores": 499.31,
+                "throttled_pct": 48.78,
+                "ram_mib": 261.09,
+                "ram_anon_mib": 241.04,
+                "ram_peak_mib": 268.4
+              },
+              {
+                "ts": 1797621903672,
+                "cpu_millicores": 509.12,
+                "throttled_pct": 46.53,
+                "ram_mib": 264.21,
+                "ram_anon_mib": 244.07,
+                "ram_peak_mib": 269.51
+              },
+              {
+                "ts": 1797621904673,
+                "cpu_millicores": 489,
+                "throttled_pct": 56.32,
+                "ram_mib": 264.82,
+                "ram_anon_mib": 244.53,
+                "ram_peak_mib": 269.51
+              },
+              {
+                "ts": 1797621905674,
+                "cpu_millicores": 504.23,
+                "throttled_pct": 46.55,
+                "ram_mib": 259.74,
+                "ram_anon_mib": 239.29,
+                "ram_peak_mib": 269.51
+              },
+              {
+                "ts": 1797621906675,
+                "cpu_millicores": 477.34,
+                "throttled_pct": 51.58,
+                "ram_mib": 254.26,
+                "ram_anon_mib": 234.2,
+                "ram_peak_mib": 269.51
+              }
+            ]
+          },
+          "pod_restarted": false
+        },
+        {
+          "concurrency": 4,
+          "load": {
+            "url": "http://192.168.64.2:3001/api/complex?width=480&height=360&quality=80&blur=2",
+            "mode": "complex",
+            "concurrency": 4,
+            "duration_sec": 9.828,
+            "total_requests": 17,
+            "success_requests": 17,
+            "error_requests": 0,
+            "timeout_requests": 0,
+            "error_rate_pct": 0,
+            "rps": 1.73,
+            "success_rps": 1.73,
+            "bytes_read": 637806,
+            "throughput_mb_s": 0.062,
+            "latency_ms": {
+              "min": 384.106,
+              "mean": 2160.008,
+              "p50": 1991.242,
+              "p90": 3590.844,
+              "p95": 5389.864,
+              "p99": 5389.864,
+              "max": 5389.864
+            },
+            "status_codes": {
+              "200": 17
+            }
+          },
+          "resources": {
+            "sample_count": 10,
+            "cpu_millicores": {
+              "avg": 497.45,
+              "min": 472.6,
+              "max": 508.65,
+              "p95": 508.65
+            },
+            "throttled_pct": {
+              "avg": 60.06,
+              "max": 88.21
+            },
+            "ram_mib": {
+              "avg": 269.37,
+              "min": 264.38,
+              "max": 274.38
+            },
+            "ram_anon_mib": {
+              "avg": 247.85,
+              "max": 252.85
+            },
+            "samples": [
+              {
+                "ts": 1797621910020,
+                "cpu_millicores": 502.88,
+                "throttled_pct": 47.56,
+                "ram_mib": 273.27,
+                "ram_anon_mib": 251.84,
+                "ram_peak_mib": 273.9
+              },
+              {
+                "ts": 1797621911103,
+                "cpu_millicores": 472.6,
+                "throttled_pct": 57.2,
+                "ram_mib": 266.12,
+                "ram_anon_mib": 245.26,
+                "ram_peak_mib": 273.93
+              },
+              {
+                "ts": 1797621912066,
+                "cpu_millicores": 508.65,
+                "throttled_pct": 40.37,
+                "ram_mib": 271.87,
+                "ram_anon_mib": 250.34,
+                "ram_peak_mib": 273.93
+              },
+              {
+                "ts": 1797621913069,
+                "cpu_millicores": 502.76,
+                "throttled_pct": 45.81,
+                "ram_mib": 271.57,
+                "ram_anon_mib": 250.25,
+                "ram_peak_mib": 274.77
+              },
+              {
+                "ts": 1797621914070,
+                "cpu_millicores": 501.03,
+                "throttled_pct": 66.15,
+                "ram_mib": 274.38,
+                "ram_anon_mib": 252.85,
+                "ram_peak_mib": 275.55
+              },
+              {
+                "ts": 1797621915107,
+                "cpu_millicores": 484.83,
+                "throttled_pct": 58.76,
+                "ram_mib": 266.62,
+                "ram_anon_mib": 244.9,
+                "ram_peak_mib": 275.55
+              },
+              {
+                "ts": 1797621916109,
+                "cpu_millicores": 506.91,
+                "throttled_pct": 77.92,
+                "ram_mib": 264.38,
+                "ram_anon_mib": 242.43,
+                "ram_peak_mib": 275.75
+              },
+              {
+                "ts": 1797621917109,
+                "cpu_millicores": 491.2,
+                "throttled_pct": 65.02,
+                "ram_mib": 274.27,
+                "ram_anon_mib": 252.24,
+                "ram_peak_mib": 275.75
+              },
+              {
+                "ts": 1797621918109,
+                "cpu_millicores": 503.51,
+                "throttled_pct": 88.21,
+                "ram_mib": 266.04,
+                "ram_anon_mib": 244.34,
+                "ram_peak_mib": 276.29
+              },
+              {
+                "ts": 1797621919110,
+                "cpu_millicores": 500.15,
+                "throttled_pct": 53.58,
+                "ram_mib": 265.2,
+                "ram_anon_mib": 244.01,
+                "ram_peak_mib": 276.29
+              }
+            ]
+          },
+          "pod_restarted": false
+        },
+        {
+          "concurrency": 8,
+          "load": {
+            "url": "http://192.168.64.2:3001/api/complex?width=480&height=360&quality=80&blur=2",
+            "mode": "complex",
+            "concurrency": 8,
+            "duration_sec": 10.001,
+            "total_requests": 16,
+            "success_requests": 16,
+            "error_requests": 0,
+            "timeout_requests": 0,
+            "error_rate_pct": 0,
+            "rps": 1.6,
+            "success_rps": 1.6,
+            "bytes_read": 600288,
+            "throughput_mb_s": 0.057,
+            "latency_ms": {
+              "min": 604.812,
+              "mean": 3354.233,
+              "p50": 1993.932,
+              "p90": 8102.101,
+              "p95": 9971.534,
+              "p99": 9971.534,
+              "max": 9971.534
+            },
+            "status_codes": {
+              "200": 16
+            }
+          },
+          "resources": {
+            "sample_count": 10,
+            "cpu_millicores": {
+              "avg": 499.15,
+              "min": 477.51,
+              "max": 521.57,
+              "p95": 521.57
+            },
+            "throttled_pct": {
+              "avg": 73.41,
+              "max": 100
+            },
+            "ram_mib": {
+              "avg": 278.8,
+              "min": 271.73,
+              "max": 283.6
+            },
+            "ram_anon_mib": {
+              "avg": 256.52,
+              "max": 260.91
+            },
+            "samples": [
+              {
+                "ts": 1797621922515,
+                "cpu_millicores": 509.07,
+                "throttled_pct": 100,
+                "ram_mib": 282.71,
+                "ram_anon_mib": 260.66,
+                "ram_peak_mib": 283.05
+              },
+              {
+                "ts": 1797621923516,
+                "cpu_millicores": 477.51,
+                "throttled_pct": 78.38,
+                "ram_mib": 275.88,
+                "ram_anon_mib": 254.1,
+                "ram_peak_mib": 283.6
+              },
+              {
+                "ts": 1797621924516,
+                "cpu_millicores": 516.16,
+                "throttled_pct": 74.06,
+                "ram_mib": 282.07,
+                "ram_anon_mib": 260.55,
+                "ram_peak_mib": 283.6
+              },
+              {
+                "ts": 1797621925517,
+                "cpu_millicores": 490.32,
+                "throttled_pct": 52.5,
+                "ram_mib": 280.3,
+                "ram_anon_mib": 258.32,
+                "ram_peak_mib": 283.6
+              },
+              {
+                "ts": 1797621926519,
+                "cpu_millicores": 492.2,
+                "throttled_pct": 79.47,
+                "ram_mib": 271.73,
+                "ram_anon_mib": 249.67,
+                "ram_peak_mib": 283.6
+              },
+              {
+                "ts": 1797621927520,
+                "cpu_millicores": 521.57,
+                "throttled_pct": 48.02,
+                "ram_mib": 275.93,
+                "ram_anon_mib": 253.22,
+                "ram_peak_mib": 284.09
+              },
+              {
+                "ts": 1797621928521,
+                "cpu_millicores": 503.34,
+                "throttled_pct": 89.07,
+                "ram_mib": 273.42,
+                "ram_anon_mib": 250.4,
+                "ram_peak_mib": 284.09
+              },
+              {
+                "ts": 1797621929521,
+                "cpu_millicores": 483.27,
+                "throttled_pct": 95.07,
+                "ram_mib": 279.5,
+                "ram_anon_mib": 256.76,
+                "ram_peak_mib": 284.5
+              },
+              {
+                "ts": 1797621930523,
+                "cpu_millicores": 502.22,
+                "throttled_pct": 59.45,
+                "ram_mib": 283.6,
+                "ram_anon_mib": 260.59,
+                "ram_peak_mib": 284.88
+              },
+              {
+                "ts": 1797621931526,
+                "cpu_millicores": 495.79,
+                "throttled_pct": 58.09,
+                "ram_mib": 282.91,
+                "ram_anon_mib": 260.91,
+                "ram_peak_mib": 285.06
+              }
+            ]
+          },
+          "pod_restarted": false
+        },
+        {
+          "concurrency": 16,
+          "load": {
+            "url": "http://192.168.64.2:3001/api/complex?width=480&height=360&quality=80&blur=2",
+            "mode": "complex",
+            "concurrency": 16,
+            "duration_sec": 10.001,
+            "total_requests": 9,
+            "success_requests": 9,
+            "error_requests": 0,
+            "timeout_requests": 0,
+            "error_rate_pct": 0,
+            "rps": 0.9,
+            "success_rps": 0.9,
+            "bytes_read": 337662,
+            "throughput_mb_s": 0.032,
+            "latency_ms": {
+              "min": 691.462,
+              "mean": 4922.221,
+              "p50": 6721.323,
+              "p90": 9652.083,
+              "p95": 9652.083,
+              "p99": 9652.083,
+              "max": 9652.083
+            },
+            "status_codes": {
+              "200": 9
+            }
+          },
+          "resources": {
+            "sample_count": 10,
+            "cpu_millicores": {
+              "avg": 497.71,
+              "min": 490.98,
+              "max": 507.83,
+              "p95": 507.83
+            },
+            "throttled_pct": {
+              "avg": 36.3,
+              "max": 55.06
+            },
+            "ram_mib": {
+              "avg": 289.91,
+              "min": 282.7,
+              "max": 294.83
+            },
+            "ram_anon_mib": {
+              "avg": 267.14,
+              "max": 271.45
+            },
+            "samples": [
+              {
+                "ts": 1797621935182,
+                "cpu_millicores": 495.32,
+                "throttled_pct": 38.04,
+                "ram_mib": 293.41,
+                "ram_anon_mib": 270.13,
+                "ram_peak_mib": 294.72
+              },
+              {
+                "ts": 1797621936183,
+                "cpu_millicores": 501.03,
+                "throttled_pct": 30.48,
+                "ram_mib": 293.7,
+                "ram_anon_mib": 270.96,
+                "ram_peak_mib": 294.72
+              },
+              {
+                "ts": 1797621937202,
+                "cpu_millicores": 503.67,
+                "throttled_pct": 41.86,
+                "ram_mib": 287.47,
+                "ram_anon_mib": 265.07,
+                "ram_peak_mib": 294.72
+              },
+              {
+                "ts": 1797621938203,
+                "cpu_millicores": 494.46,
+                "throttled_pct": 22.7,
+                "ram_mib": 282.7,
+                "ram_anon_mib": 260.23,
+                "ram_peak_mib": 294.93
+              },
+              {
+                "ts": 1797621939269,
+                "cpu_millicores": 491.01,
+                "throttled_pct": 40.39,
+                "ram_mib": 289.2,
+                "ram_anon_mib": 266.93,
+                "ram_peak_mib": 294.93
+              },
+              {
+                "ts": 1797621940269,
+                "cpu_millicores": 490.98,
+                "throttled_pct": 28.79,
+                "ram_mib": 291.68,
+                "ram_anon_mib": 269.11,
+                "ram_peak_mib": 295.03
+              },
+              {
+                "ts": 1797621941271,
+                "cpu_millicores": 507.83,
+                "throttled_pct": 27.83,
+                "ram_mib": 286.9,
+                "ram_anon_mib": 264.52,
+                "ram_peak_mib": 295.03
+              },
+              {
+                "ts": 1797621942272,
+                "cpu_millicores": 493,
+                "throttled_pct": 31.8,
+                "ram_mib": 294.83,
+                "ram_anon_mib": 271.37,
+                "ram_peak_mib": 296.36
+              },
+              {
+                "ts": 1797621943272,
+                "cpu_millicores": 495.63,
+                "throttled_pct": 55.06,
+                "ram_mib": 294.82,
+                "ram_anon_mib": 271.45,
+                "ram_peak_mib": 296.36
+              },
+              {
+                "ts": 1797621944275,
+                "cpu_millicores": 504.16,
+                "throttled_pct": 46.05,
+                "ram_mib": 284.39,
+                "ram_anon_mib": 261.65,
+                "ram_peak_mib": 296.36
+              }
+            ]
+          },
+          "pod_restarted": false
+        },
+        {
+          "concurrency": 32,
+          "load": {
+            "url": "http://192.168.64.2:3001/api/complex?width=480&height=360&quality=80&blur=2",
+            "mode": "complex",
+            "concurrency": 32,
+            "duration_sec": 10,
+            "total_requests": 2961,
+            "success_requests": 1,
+            "error_requests": 2960,
+            "timeout_requests": 32,
+            "error_rate_pct": 99.966,
+            "rps": 296.086,
+            "success_rps": 0.1,
+            "bytes_read": 37518,
+            "throughput_mb_s": 0.004,
+            "latency_ms": {
+              "min": 4434.987,
+              "mean": 4434.987,
+              "p50": 4434.987,
+              "p90": 4434.987,
+              "p95": 4434.987,
+              "p99": 4434.987,
+              "max": 4434.987
+            },
+            "status_codes": {
+              "0": 2928,
+              "200": 1,
+              "408": 32
+            }
+          },
+          "resources": {
+            "sample_count": 10,
+            "cpu_millicores": {
+              "avg": 169.22,
+              "min": 13.6,
+              "max": 501.9,
+              "p95": 501.9
+            },
+            "throttled_pct": {
+              "avg": 12.52,
+              "max": 50.51
+            },
+            "ram_mib": {
+              "avg": 294.23,
+              "min": 292.17,
+              "max": 304.37
+            },
+            "ram_anon_mib": {
+              "avg": 270.81,
+              "max": 280.85
+            },
+            "samples": [
+              {
+                "ts": 1797621947865,
+                "cpu_millicores": 478.15,
+                "throttled_pct": 36.4,
+                "ram_mib": 293.95,
+                "ram_anon_mib": 270.45,
+                "ram_peak_mib": 304.8
+              },
+              {
+                "ts": 1797621948867,
+                "cpu_millicores": 498.26,
+                "throttled_pct": 37.58,
+                "ram_mib": 304.37,
+                "ram_anon_mib": 280.85,
+                "ram_peak_mib": 305.13
+              },
+              {
+                "ts": 1797621949868,
+                "cpu_millicores": 501.9,
+                "throttled_pct": 50.51,
+                "ram_mib": 292.5,
+                "ram_anon_mib": 269.18,
+                "ram_peak_mib": 306.34
+              },
+              {
+                "ts": 1797621950870,
+                "cpu_millicores": 42.02,
+                "throttled_pct": 0.75,
+                "ram_mib": 293.31,
+                "ram_anon_mib": 269.72,
+                "ram_peak_mib": 306.34
+              },
+              {
+                "ts": 1797621951871,
+                "cpu_millicores": 13.6,
+                "throttled_pct": 0,
+                "ram_mib": 293.37,
+                "ram_anon_mib": 269.99,
+                "ram_peak_mib": 306.34
+              },
+              {
+                "ts": 1797621952873,
+                "cpu_millicores": 39.92,
+                "throttled_pct": 0,
+                "ram_mib": 293.79,
+                "ram_anon_mib": 270.34,
+                "ram_peak_mib": 306.34
+              },
+              {
+                "ts": 1797621953876,
+                "cpu_millicores": 30.13,
+                "throttled_pct": 0,
+                "ram_mib": 293.23,
+                "ram_anon_mib": 269.65,
+                "ram_peak_mib": 306.34
+              },
+              {
+                "ts": 1797621954877,
+                "cpu_millicores": 48.85,
+                "throttled_pct": 0,
+                "ram_mib": 292.44,
+                "ram_anon_mib": 269.12,
+                "ram_peak_mib": 306.34
+              },
+              {
+                "ts": 1797621955880,
+                "cpu_millicores": 25.11,
+                "throttled_pct": 0,
+                "ram_mib": 292.17,
+                "ram_anon_mib": 269.33,
+                "ram_peak_mib": 306.34
+              },
+              {
+                "ts": 1797621956885,
+                "cpu_millicores": 14.3,
+                "throttled_pct": 0,
+                "ram_mib": 293.13,
+                "ram_anon_mib": 269.49,
+                "ram_peak_mib": 306.34
+              }
+            ]
+          },
+          "pod_restarted": false
+        }
+      ]
+    },
+    "full_load": {
+      "simple": {
+        "concurrency": 100,
+        "duration_sec": 15,
+        "load": {
+          "url": "http://192.168.64.2:3001/api/simple?name=benchmark",
+          "mode": "simple",
+          "concurrency": 100,
+          "duration_sec": 15.139,
+          "total_requests": 5127,
+          "success_requests": 5127,
+          "error_requests": 0,
+          "timeout_requests": 0,
+          "error_rate_pct": 0,
+          "rps": 338.664,
+          "success_rps": 338.664,
+          "bytes_read": 440922,
+          "throughput_mb_s": 0.028,
+          "latency_ms": {
+            "min": 0.887,
+            "mean": 124.732,
+            "p50": 95.883,
+            "p90": 221.409,
+            "p95": 296.179,
+            "p99": 604.01,
+            "max": 2911.539
+          },
+          "status_codes": {
+            "200": 5127
+          }
+        },
+        "resources": {
+          "sample_count": 16,
+          "cpu_millicores": {
+            "avg": 495.86,
+            "min": 472.19,
+            "max": 520.59,
+            "p95": 520.59
+          },
+          "throttled_pct": {
+            "avg": 40.22,
+            "max": 63.15
+          },
+          "ram_mib": {
+            "avg": 155.83,
+            "min": 138.68,
+            "max": 160.03
+          },
+          "ram_anon_mib": {
+            "avg": 144.17,
+            "max": 148.43
+          },
+          "samples": [
+            {
+              "ts": 1797621785182,
+              "cpu_millicores": 485.96,
+              "throttled_pct": 31.48,
+              "ram_mib": 138.68,
+              "ram_anon_mib": 127.46,
+              "ram_peak_mib": 152.48
+            },
+            {
+              "ts": 1797621786183,
+              "cpu_millicores": 502.67,
+              "throttled_pct": 24.72,
+              "ram_mib": 142.99,
+              "ram_anon_mib": 131.91,
+              "ram_peak_mib": 152.48
+            },
+            {
+              "ts": 1797621787200,
+              "cpu_millicores": 495.83,
+              "throttled_pct": 24.34,
+              "ram_mib": 150.59,
+              "ram_anon_mib": 138.68,
+              "ram_peak_mib": 152.48
+            },
+            {
+              "ts": 1797621788201,
+              "cpu_millicores": 498.25,
+              "throttled_pct": 53.11,
+              "ram_mib": 155.38,
+              "ram_anon_mib": 144.21,
+              "ram_peak_mib": 157.69
+            },
+            {
+              "ts": 1797621789203,
+              "cpu_millicores": 504.91,
+              "throttled_pct": 35.94,
+              "ram_mib": 156.23,
+              "ram_anon_mib": 144.5,
+              "ram_peak_mib": 159.82
+            },
+            {
+              "ts": 1797621790204,
+              "cpu_millicores": 489.92,
+              "throttled_pct": 39.17,
+              "ram_mib": 158.69,
+              "ram_anon_mib": 146.6,
+              "ram_peak_mib": 160.68
+            },
+            {
+              "ts": 1797621791204,
+              "cpu_millicores": 499.62,
+              "throttled_pct": 63.15,
+              "ram_mib": 159.94,
+              "ram_anon_mib": 148.43,
+              "ram_peak_mib": 161.54
+            },
+            {
+              "ts": 1797621792207,
+              "cpu_millicores": 503.66,
+              "throttled_pct": 49.73,
+              "ram_mib": 156.28,
+              "ram_anon_mib": 144.6,
+              "ram_peak_mib": 161.54
+            },
+            {
+              "ts": 1797621793207,
+              "cpu_millicores": 496.16,
+              "throttled_pct": 46.45,
+              "ram_mib": 157.92,
+              "ram_anon_mib": 146.61,
+              "ram_peak_mib": 161.54
+            },
+            {
+              "ts": 1797621794263,
+              "cpu_millicores": 477.08,
+              "throttled_pct": 43.59,
+              "ram_mib": 159.63,
+              "ram_anon_mib": 147.89,
+              "ram_peak_mib": 161.68
+            },
+            {
+              "ts": 1797621795275,
+              "cpu_millicores": 520.59,
+              "throttled_pct": 32.89,
+              "ram_mib": 159.93,
+              "ram_anon_mib": 147.82,
+              "ram_peak_mib": 161.68
+            },
+            {
+              "ts": 1797621796302,
+              "cpu_millicores": 472.19,
+              "throttled_pct": 42.34,
+              "ram_mib": 159.52,
+              "ram_anon_mib": 147.57,
+              "ram_peak_mib": 161.68
+            },
+            {
+              "ts": 1797621797277,
+              "cpu_millicores": 493.07,
+              "throttled_pct": 43.79,
+              "ram_mib": 159.32,
+              "ram_anon_mib": 147.53,
+              "ram_peak_mib": 163.47
+            },
+            {
+              "ts": 1797621798277,
+              "cpu_millicores": 493.43,
+              "throttled_pct": 38.06,
+              "ram_mib": 158.97,
+              "ram_anon_mib": 147.46,
+              "ram_peak_mib": 163.47
+            },
+            {
+              "ts": 1797621799279,
+              "cpu_millicores": 501.67,
+              "throttled_pct": 38.11,
+              "ram_mib": 159.21,
+              "ram_anon_mib": 147.13,
+              "ram_peak_mib": 163.47
+            },
+            {
+              "ts": 1797621800279,
+              "cpu_millicores": 498.71,
+              "throttled_pct": 36.7,
+              "ram_mib": 160.03,
+              "ram_anon_mib": 148.32,
+              "ram_peak_mib": 163.47
+            }
+          ]
+        },
+        "kubectl_top": {
+          "go": {
+            "pod": "nextjs-go-d5b8fbb6c-bjgq6",
+            "cpu": "3m",
+            "memory": "45Mi"
+          },
+          "ts": {
+            "pod": "nextjs-ts-dfb6f6655-6tq4j",
+            "cpu": "446m",
+            "memory": "158Mi"
+          }
+        }
+      },
+      "medium": {
+        "concurrency": 60,
+        "duration_sec": 15,
+        "load": {
+          "url": "http://192.168.64.2:3001/api/medium",
+          "mode": "medium",
+          "concurrency": 60,
+          "duration_sec": 15.024,
+          "total_requests": 4199,
+          "success_requests": 4199,
+          "error_requests": 0,
+          "timeout_requests": 0,
+          "error_rate_pct": 0,
+          "rps": 279.488,
+          "success_rps": 279.488,
+          "bytes_read": 6420271,
+          "throughput_mb_s": 0.408,
+          "latency_ms": {
+            "min": 1.509,
+            "mean": 87.5,
+            "p50": 89.658,
+            "p90": 173.005,
+            "p95": 184.486,
+            "p99": 273.472,
+            "max": 1409.636
+          },
+          "status_codes": {
+            "200": 4199
+          }
+        },
+        "resources": {
+          "sample_count": 16,
+          "cpu_millicores": {
+            "avg": 496.79,
+            "min": 476,
+            "max": 519.73,
+            "p95": 519.73
+          },
+          "throttled_pct": {
+            "avg": 97.52,
+            "max": 100
+          },
+          "ram_mib": {
+            "avg": 222.8,
+            "min": 213.18,
+            "max": 225.95
+          },
+          "ram_anon_mib": {
+            "avg": 204.55,
+            "max": 207.49
+          },
+          "samples": [
+            {
+              "ts": 1797621867217,
+              "cpu_millicores": 482.09,
+              "throttled_pct": 94.13,
+              "ram_mib": 213.18,
+              "ram_anon_mib": 195.36,
+              "ram_peak_mib": 227.13
+            },
+            {
+              "ts": 1797621868219,
+              "cpu_millicores": 486.84,
+              "throttled_pct": 74.24,
+              "ram_mib": 213.53,
+              "ram_anon_mib": 196.16,
+              "ram_peak_mib": 227.13
+            },
+            {
+              "ts": 1797621869219,
+              "cpu_millicores": 502.57,
+              "throttled_pct": 100,
+              "ram_mib": 223.09,
+              "ram_anon_mib": 204.72,
+              "ram_peak_mib": 227.13
+            },
+            {
+              "ts": 1797621870221,
+              "cpu_millicores": 519.73,
+              "throttled_pct": 100,
+              "ram_mib": 223.11,
+              "ram_anon_mib": 205.06,
+              "ram_peak_mib": 227.13
+            },
+            {
+              "ts": 1797621871222,
+              "cpu_millicores": 490.64,
+              "throttled_pct": 100,
+              "ram_mib": 223.7,
+              "ram_anon_mib": 205.38,
+              "ram_peak_mib": 227.13
+            },
+            {
+              "ts": 1797621872303,
+              "cpu_millicores": 476,
+              "throttled_pct": 100,
+              "ram_mib": 225.59,
+              "ram_anon_mib": 207.31,
+              "ram_peak_mib": 227.13
+            },
+            {
+              "ts": 1797621873303,
+              "cpu_millicores": 501.38,
+              "throttled_pct": 100,
+              "ram_mib": 224.31,
+              "ram_anon_mib": 205.77,
+              "ram_peak_mib": 227.13
+            },
+            {
+              "ts": 1797621874304,
+              "cpu_millicores": 500.53,
+              "throttled_pct": 100,
+              "ram_mib": 224.75,
+              "ram_anon_mib": 206.31,
+              "ram_peak_mib": 227.13
+            },
+            {
+              "ts": 1797621875306,
+              "cpu_millicores": 494.86,
+              "throttled_pct": 100,
+              "ram_mib": 225.3,
+              "ram_anon_mib": 206.73,
+              "ram_peak_mib": 227.13
+            },
+            {
+              "ts": 1797621876306,
+              "cpu_millicores": 509.48,
+              "throttled_pct": 100,
+              "ram_mib": 225.95,
+              "ram_anon_mib": 207.49,
+              "ram_peak_mib": 227.13
+            },
+            {
+              "ts": 1797621877307,
+              "cpu_millicores": 496.16,
+              "throttled_pct": 100,
+              "ram_mib": 225.47,
+              "ram_anon_mib": 206.74,
+              "ram_peak_mib": 227.69
+            },
+            {
+              "ts": 1797621878309,
+              "cpu_millicores": 502.8,
+              "throttled_pct": 100,
+              "ram_mib": 224.09,
+              "ram_anon_mib": 206.17,
+              "ram_peak_mib": 227.69
+            },
+            {
+              "ts": 1797621879311,
+              "cpu_millicores": 513.87,
+              "throttled_pct": 100,
+              "ram_mib": 222.8,
+              "ram_anon_mib": 204.3,
+              "ram_peak_mib": 227.69
+            },
+            {
+              "ts": 1797621880311,
+              "cpu_millicores": 486.5,
+              "throttled_pct": 100,
+              "ram_mib": 222.21,
+              "ram_anon_mib": 203.77,
+              "ram_peak_mib": 227.69
+            },
+            {
+              "ts": 1797621881312,
+              "cpu_millicores": 492.26,
+              "throttled_pct": 91.96,
+              "ram_mib": 223.16,
+              "ram_anon_mib": 205.25,
+              "ram_peak_mib": 227.69
+            },
+            {
+              "ts": 1797621882313,
+              "cpu_millicores": 492.89,
+              "throttled_pct": 100,
+              "ram_mib": 224.55,
+              "ram_anon_mib": 206.32,
+              "ram_peak_mib": 227.69
+            }
+          ]
+        },
+        "kubectl_top": {
+          "go": {
+            "pod": "nextjs-go-d5b8fbb6c-bjgq6",
+            "cpu": "2m",
+            "memory": "44Mi"
+          },
+          "ts": {
+            "pod": "nextjs-ts-dfb6f6655-6tq4j",
+            "cpu": "420m",
+            "memory": "223Mi"
+          }
+        }
+      },
+      "complex": {
+        "concurrency": 16,
+        "duration_sec": 15,
+        "load": {
+          "url": "http://192.168.64.2:3001/api/complex?width=480&height=360&quality=80&blur=2",
+          "mode": "complex",
+          "concurrency": 16,
+          "duration_sec": 17.002,
+          "total_requests": 532,
+          "success_requests": 0,
+          "error_requests": 532,
+          "timeout_requests": 16,
+          "error_rate_pct": 100,
+          "rps": 31.29,
+          "success_rps": 0,
+          "bytes_read": 0,
+          "throughput_mb_s": 0,
+          "latency_ms": {
+            "min": 0,
+            "mean": 0,
+            "p50": 0,
+            "p90": 0,
+            "p95": 0,
+            "p99": 0,
+            "max": 0
+          },
+          "status_codes": {
+            "0": 516,
+            "408": 16
+          }
+        },
+        "resources": {
+          "sample_count": 18,
+          "cpu_millicores": {
+            "avg": 498.39,
+            "min": 487.12,
+            "max": 510.43,
+            "p95": 510.43
+          },
+          "throttled_pct": {
+            "avg": 55.52,
+            "max": 92.79
+          },
+          "ram_mib": {
+            "avg": 306.84,
+            "min": 300.33,
+            "max": 312.56
+          },
+          "ram_anon_mib": {
+            "avg": 282.52,
+            "max": 288.28
+          },
+          "samples": [
+            {
+              "ts": 1797621960373,
+              "cpu_millicores": 491.23,
+              "throttled_pct": 56.76,
+              "ram_mib": 303.71,
+              "ram_anon_mib": 279.36,
+              "ram_peak_mib": 313.44
+            },
+            {
+              "ts": 1797621961374,
+              "cpu_millicores": 497.42,
+              "throttled_pct": 76.6,
+              "ram_mib": 300.33,
+              "ram_anon_mib": 276.27,
+              "ram_peak_mib": 313.44
+            },
+            {
+              "ts": 1797621962374,
+              "cpu_millicores": 502.41,
+              "throttled_pct": 92.79,
+              "ram_mib": 300.7,
+              "ram_anon_mib": 276.57,
+              "ram_peak_mib": 313.44
+            },
+            {
+              "ts": 1797621963377,
+              "cpu_millicores": 507.71,
+              "throttled_pct": 30.15,
+              "ram_mib": 301.33,
+              "ram_anon_mib": 277.34,
+              "ram_peak_mib": 313.44
+            },
+            {
+              "ts": 1797621964378,
+              "cpu_millicores": 491.37,
+              "throttled_pct": 45.81,
+              "ram_mib": 312.44,
+              "ram_anon_mib": 288.21,
+              "ram_peak_mib": 313.44
+            },
+            {
+              "ts": 1797621965380,
+              "cpu_millicores": 500.11,
+              "throttled_pct": 46.91,
+              "ram_mib": 301.58,
+              "ram_anon_mib": 277.54,
+              "ram_peak_mib": 313.44
+            },
+            {
+              "ts": 1797621966382,
+              "cpu_millicores": 490.97,
+              "throttled_pct": 39.96,
+              "ram_mib": 310.66,
+              "ram_anon_mib": 286.56,
+              "ram_peak_mib": 313.44
+            },
+            {
+              "ts": 1797621967384,
+              "cpu_millicores": 500.4,
+              "throttled_pct": 50.2,
+              "ram_mib": 302.84,
+              "ram_anon_mib": 278.44,
+              "ram_peak_mib": 314.28
+            },
+            {
+              "ts": 1797621968385,
+              "cpu_millicores": 499.27,
+              "throttled_pct": 62.6,
+              "ram_mib": 305.16,
+              "ram_anon_mib": 280.72,
+              "ram_peak_mib": 315.02
+            },
+            {
+              "ts": 1797621969386,
+              "cpu_millicores": 502.87,
+              "throttled_pct": 59.89,
+              "ram_mib": 305.59,
+              "ram_anon_mib": 281.17,
+              "ram_peak_mib": 315.19
+            },
+            {
+              "ts": 1797621970403,
+              "cpu_millicores": 490.41,
+              "throttled_pct": 77.1,
+              "ram_mib": 305.05,
+              "ram_anon_mib": 280.6,
+              "ram_peak_mib": 315.88
+            },
+            {
+              "ts": 1797621971403,
+              "cpu_millicores": 496.25,
+              "throttled_pct": 38.38,
+              "ram_mib": 312.56,
+              "ram_anon_mib": 288.28,
+              "ram_peak_mib": 315.88
+            },
+            {
+              "ts": 1797621972405,
+              "cpu_millicores": 510.43,
+              "throttled_pct": 63.14,
+              "ram_mib": 312,
+              "ram_anon_mib": 287.66,
+              "ram_peak_mib": 315.89
+            },
+            {
+              "ts": 1797621973406,
+              "cpu_millicores": 487.12,
+              "throttled_pct": 56.51,
+              "ram_mib": 307.89,
+              "ram_anon_mib": 283.39,
+              "ram_peak_mib": 315.89
+            },
+            {
+              "ts": 1797621974408,
+              "cpu_millicores": 501.17,
+              "throttled_pct": 48.42,
+              "ram_mib": 310.54,
+              "ram_anon_mib": 286.36,
+              "ram_peak_mib": 315.89
+            },
+            {
+              "ts": 1797621975408,
+              "cpu_millicores": 504.52,
+              "throttled_pct": 53.59,
+              "ram_mib": 310.38,
+              "ram_anon_mib": 285.83,
+              "ram_peak_mib": 315.89
+            },
+            {
+              "ts": 1797621976409,
+              "cpu_millicores": 499.2,
+              "throttled_pct": 52.58,
+              "ram_mib": 311.03,
+              "ram_anon_mib": 286.23,
+              "ram_peak_mib": 317.48
+            },
+            {
+              "ts": 1797621977410,
+              "cpu_millicores": 498.15,
+              "throttled_pct": 48.05,
+              "ram_mib": 309.25,
+              "ram_anon_mib": 284.9,
+              "ram_peak_mib": 317.48
+            }
+          ]
+        },
+        "kubectl_top": {
+          "go": {
+            "pod": "nextjs-go-d5b8fbb6c-bjgq6",
+            "cpu": "2m",
+            "memory": "47Mi"
+          },
+          "ts": {
+            "pod": "nextjs-ts-dfb6f6655-6tq4j",
+            "cpu": "362m",
+            "memory": "302Mi"
+          }
+        }
+      }
+    },
+    "summary": {
+      "simple": {
+        "slo_p95_ms": 200,
+        "peak_success_rps": 452.94,
+        "peak_rps_concurrency": 50,
+        "max_zero_error_concurrency": 100,
+        "max_slo_concurrency": 50,
+        "breaking_concurrency": 200
+      },
+      "medium": {
+        "slo_p95_ms": 500,
+        "peak_success_rps": 407.35,
+        "peak_rps_concurrency": 15,
+        "max_zero_error_concurrency": 100,
+        "max_slo_concurrency": 100,
+        "breaking_concurrency": 200
+      },
+      "complex": {
+        "slo_p95_ms": 2500,
+        "peak_success_rps": 2.52,
+        "peak_rps_concurrency": 1,
+        "max_zero_error_concurrency": 16,
+        "max_slo_concurrency": 2,
+        "breaking_concurrency": 32
+      }
+    }
+  },
+  "go": {
+    "sweep": {
+      "simple": [
+        {
+          "concurrency": 1,
+          "load": {
+            "url": "http://192.168.64.2:3002/api/simple?name=benchmark",
+            "mode": "simple",
+            "concurrency": 1,
+            "duration_sec": 6.008,
+            "total_requests": 8599,
+            "success_requests": 8599,
+            "error_requests": 0,
+            "timeout_requests": 0,
+            "error_rate_pct": 0,
+            "rps": 1431.141,
+            "success_rps": 1431.141,
+            "bytes_read": 748113,
+            "throughput_mb_s": 0.119,
+            "latency_ms": {
+              "min": 0.184,
+              "mean": 0.693,
+              "p50": 0.365,
+              "p90": 0.552,
+              "p95": 0.653,
+              "p99": 13.519,
+              "max": 64.092
+            },
+            "status_codes": {
+              "200": 8599
+            }
+          },
+          "resources": {
+            "sample_count": 6,
+            "cpu_millicores": {
+              "avg": 496.66,
+              "min": 486.61,
+              "max": 512.85,
+              "p95": 512.85
+            },
+            "throttled_pct": {
+              "avg": 18.66,
+              "max": 25.35
+            },
+            "ram_mib": {
+              "avg": 66.85,
+              "min": 63.97,
+              "max": 67.91
+            },
+            "ram_anon_mib": {
+              "avg": 61.53,
+              "max": 62.65
+            },
+            "samples": [
+              {
+                "ts": 1797621982874,
+                "cpu_millicores": 489.52,
+                "throttled_pct": 17,
+                "ram_mib": 63.97,
+                "ram_anon_mib": 58.71,
+                "ram_peak_mib": 65.7
+              },
+              {
+                "ts": 1797621983875,
+                "cpu_millicores": 491.69,
+                "throttled_pct": 25.35,
+                "ram_mib": 66.77,
+                "ram_anon_mib": 61.29,
+                "ram_peak_mib": 70.34
+              },
+              {
+                "ts": 1797621984876,
+                "cpu_millicores": 512.85,
+                "throttled_pct": 15.89,
+                "ram_mib": 67.54,
+                "ram_anon_mib": 62.47,
+                "ram_peak_mib": 73.1
+              },
+              {
+                "ts": 1797621985876,
+                "cpu_millicores": 486.61,
+                "throttled_pct": 18.23,
+                "ram_mib": 67.91,
+                "ram_anon_mib": 62.65,
+                "ram_peak_mib": 77.38
+              },
+              {
+                "ts": 1797621986876,
+                "cpu_millicores": 500.99,
+                "throttled_pct": 19.37,
+                "ram_mib": 67.64,
+                "ram_anon_mib": 61.87,
+                "ram_peak_mib": 77.38
+              },
+              {
+                "ts": 1797621987878,
+                "cpu_millicores": 498.32,
+                "throttled_pct": 16.14,
+                "ram_mib": 67.29,
+                "ram_anon_mib": 62.2,
+                "ram_peak_mib": 77.38
+              }
+            ]
+          },
+          "pod_restarted": false
+        },
+        {
+          "concurrency": 10,
+          "load": {
+            "url": "http://192.168.64.2:3002/api/simple?name=benchmark",
+            "mode": "simple",
+            "concurrency": 10,
+            "duration_sec": 6.001,
+            "total_requests": 13975,
+            "success_requests": 13975,
+            "error_requests": 0,
+            "timeout_requests": 0,
+            "error_rate_pct": 0,
+            "rps": 2328.799,
+            "success_rps": 2328.799,
+            "bytes_read": 1215825,
+            "throughput_mb_s": 0.193,
+            "latency_ms": {
+              "min": 0.295,
+              "mean": 4.286,
+              "p50": 1.231,
+              "p90": 2.311,
+              "p95": 5.825,
+              "p99": 66.999,
+              "max": 292.115
+            },
+            "status_codes": {
+              "200": 13975
+            }
+          },
+          "resources": {
+            "sample_count": 6,
+            "cpu_millicores": {
+              "avg": 478.41,
+              "min": 394.53,
+              "max": 502,
+              "p95": 502
+            },
+            "throttled_pct": {
+              "avg": 69.5,
+              "max": 81.77
+            },
+            "ram_mib": {
+              "avg": 77.16,
+              "min": 76.14,
+              "max": 77.92
+            },
+            "ram_anon_mib": {
+              "avg": 70.69,
+              "max": 71.15
+            },
+            "samples": [
+              {
+                "ts": 1797621991384,
+                "cpu_millicores": 485.06,
+                "throttled_pct": 76.64,
+                "ram_mib": 76.14,
+                "ram_anon_mib": 69.86,
+                "ram_peak_mib": 77.82
+              },
+              {
+                "ts": 1797621992392,
+                "cpu_millicores": 491.9,
+                "throttled_pct": 63.82,
+                "ram_mib": 76.81,
+                "ram_anon_mib": 70.67,
+                "ram_peak_mib": 78.23
+              },
+              {
+                "ts": 1797621993392,
+                "cpu_millicores": 394.53,
+                "throttled_pct": 52.64,
+                "ram_mib": 76.95,
+                "ram_anon_mib": 70.71,
+                "ram_peak_mib": 78.63
+              },
+              {
+                "ts": 1797621994392,
+                "cpu_millicores": 496.3,
+                "throttled_pct": 61.98,
+                "ram_mib": 77.43,
+                "ram_anon_mib": 70.8,
+                "ram_peak_mib": 78.63
+              },
+              {
+                "ts": 1797621995393,
+                "cpu_millicores": 502,
+                "throttled_pct": 81.77,
+                "ram_mib": 77.71,
+                "ram_anon_mib": 70.96,
+                "ram_peak_mib": 78.63
+              },
+              {
+                "ts": 1797621996394,
+                "cpu_millicores": 500.65,
+                "throttled_pct": 80.13,
+                "ram_mib": 77.92,
+                "ram_anon_mib": 71.15,
+                "ram_peak_mib": 78.63
+              }
+            ]
+          },
+          "pod_restarted": false
+        },
+        {
+          "concurrency": 25,
+          "load": {
+            "url": "http://192.168.64.2:3002/api/simple?name=benchmark",
+            "mode": "simple",
+            "concurrency": 25,
+            "duration_sec": 6.033,
+            "total_requests": 14746,
+            "success_requests": 14746,
+            "error_requests": 0,
+            "timeout_requests": 0,
+            "error_rate_pct": 0,
+            "rps": 2444.342,
+            "success_rps": 2444.342,
+            "bytes_read": 1282902,
+            "throughput_mb_s": 0.203,
+            "latency_ms": {
+              "min": 0.798,
+              "mean": 10.218,
+              "p50": 3.969,
+              "p90": 42.151,
+              "p95": 47.577,
+              "p99": 52.134,
+              "max": 83.407
+            },
+            "status_codes": {
+              "200": 14746
+            }
+          },
+          "resources": {
+            "sample_count": 6,
+            "cpu_millicores": {
+              "avg": 499.7,
+              "min": 495.58,
+              "max": 502.6,
+              "p95": 502.6
+            },
+            "throttled_pct": {
+              "avg": 28.92,
+              "max": 36.12
+            },
+            "ram_mib": {
+              "avg": 86.37,
+              "min": 86.2,
+              "max": 86.61
+            },
+            "ram_anon_mib": {
+              "avg": 78.94,
+              "max": 79.19
+            },
+            "samples": [
+              {
+                "ts": 1797622000045,
+                "cpu_millicores": 495.58,
+                "throttled_pct": 18.72,
+                "ram_mib": 86.36,
+                "ram_anon_mib": 78.62,
+                "ram_peak_mib": 88.62
+              },
+              {
+                "ts": 1797622001046,
+                "cpu_millicores": 500.75,
+                "throttled_pct": 29.53,
+                "ram_mib": 86.2,
+                "ram_anon_mib": 78.7,
+                "ram_peak_mib": 88.62
+              },
+              {
+                "ts": 1797622002047,
+                "cpu_millicores": 498.06,
+                "throttled_pct": 32.56,
+                "ram_mib": 86.21,
+                "ram_anon_mib": 78.87,
+                "ram_peak_mib": 88.62
+              },
+              {
+                "ts": 1797622003048,
+                "cpu_millicores": 501.5,
+                "throttled_pct": 36.12,
+                "ram_mib": 86.27,
+                "ram_anon_mib": 79.11,
+                "ram_peak_mib": 88.62
+              },
+              {
+                "ts": 1797622004048,
+                "cpu_millicores": 502.6,
+                "throttled_pct": 29.86,
+                "ram_mib": 86.61,
+                "ram_anon_mib": 79.16,
+                "ram_peak_mib": 88.62
+              },
+              {
+                "ts": 1797622005049,
+                "cpu_millicores": 499.69,
+                "throttled_pct": 26.73,
+                "ram_mib": 86.55,
+                "ram_anon_mib": 79.19,
+                "ram_peak_mib": 88.62
+              }
+            ]
+          },
+          "pod_restarted": false
+        },
+        {
+          "concurrency": 50,
+          "load": {
+            "url": "http://192.168.64.2:3002/api/simple?name=benchmark",
+            "mode": "simple",
+            "concurrency": 50,
+            "duration_sec": 6.005,
+            "total_requests": 14962,
+            "success_requests": 14962,
+            "error_requests": 0,
+            "timeout_requests": 0,
+            "error_rate_pct": 0,
+            "rps": 2491.786,
+            "success_rps": 2491.786,
+            "bytes_read": 1301694,
+            "throughput_mb_s": 0.207,
+            "latency_ms": {
+              "min": 0.612,
+              "mean": 20.049,
+              "p50": 6.53,
+              "p90": 72.601,
+              "p95": 78.108,
+              "p99": 83.515,
+              "max": 128.971
+            },
+            "status_codes": {
+              "200": 14962
+            }
+          },
+          "resources": {
+            "sample_count": 6,
+            "cpu_millicores": {
+              "avg": 497.59,
+              "min": 492.69,
+              "max": 501.13,
+              "p95": 501.13
+            },
+            "throttled_pct": {
+              "avg": 88.6,
+              "max": 100
+            },
+            "ram_mib": {
+              "avg": 98.37,
+              "min": 95.89,
+              "max": 99.33
+            },
+            "ram_anon_mib": {
+              "avg": 89.65,
+              "max": 90.71
+            },
+            "samples": [
+              {
+                "ts": 1797622008744,
+                "cpu_millicores": 500.34,
+                "throttled_pct": 51.87,
+                "ram_mib": 95.89,
+                "ram_anon_mib": 87.12,
+                "ram_peak_mib": 98.05
+              },
+              {
+                "ts": 1797622009745,
+                "cpu_millicores": 501.13,
+                "throttled_pct": 100,
+                "ram_mib": 98.46,
+                "ram_anon_mib": 89.62,
+                "ram_peak_mib": 98.74
+              },
+              {
+                "ts": 1797622010745,
+                "cpu_millicores": 499.64,
+                "throttled_pct": 81.17,
+                "ram_mib": 98.65,
+                "ram_anon_mib": 89.84,
+                "ram_peak_mib": 99.46
+              },
+              {
+                "ts": 1797622011748,
+                "cpu_millicores": 492.99,
+                "throttled_pct": 100,
+                "ram_mib": 98.98,
+                "ram_anon_mib": 90.15,
+                "ram_peak_mib": 103.26
+              },
+              {
+                "ts": 1797622012769,
+                "cpu_millicores": 492.69,
+                "throttled_pct": 98.57,
+                "ram_mib": 98.88,
+                "ram_anon_mib": 90.46,
+                "ram_peak_mib": 103.26
+              },
+              {
+                "ts": 1797622013770,
+                "cpu_millicores": 498.77,
+                "throttled_pct": 100,
+                "ram_mib": 99.33,
+                "ram_anon_mib": 90.71,
+                "ram_peak_mib": 103.26
+              }
+            ]
+          },
+          "pod_restarted": false
+        },
+        {
+          "concurrency": 100,
+          "load": {
+            "url": "http://192.168.64.2:3002/api/simple?name=benchmark",
+            "mode": "simple",
+            "concurrency": 100,
+            "duration_sec": 6.098,
+            "total_requests": 12792,
+            "success_requests": 12792,
+            "error_requests": 0,
+            "timeout_requests": 0,
+            "error_rate_pct": 0,
+            "rps": 2097.837,
+            "success_rps": 2097.837,
+            "bytes_read": 1112904,
+            "throughput_mb_s": 0.174,
+            "latency_ms": {
+              "min": 1.109,
+              "mean": 47.556,
+              "p50": 19.771,
+              "p90": 89.235,
+              "p95": 94.112,
+              "p99": 102.432,
+              "max": 910.144
+            },
+            "status_codes": {
+              "200": 12792
+            }
+          },
+          "resources": {
+            "sample_count": 6,
+            "cpu_millicores": {
+              "avg": 500.28,
+              "min": 492.31,
+              "max": 515.97,
+              "p95": 515.97
+            },
+            "throttled_pct": {
+              "avg": 96.14,
+              "max": 100
+            },
+            "ram_mib": {
+              "avg": 110.38,
+              "min": 107.25,
+              "max": 111.57
+            },
+            "ram_anon_mib": {
+              "avg": 100.14,
+              "max": 100.88
+            },
+            "samples": [
+              {
+                "ts": 1797622017287,
+                "cpu_millicores": 500.89,
+                "throttled_pct": 80.36,
+                "ram_mib": 107.25,
+                "ram_anon_mib": 97.85,
+                "ram_peak_mib": 108.2
+              },
+              {
+                "ts": 1797622018289,
+                "cpu_millicores": 495.3,
+                "throttled_pct": 100,
+                "ram_mib": 110.45,
+                "ram_anon_mib": 100.02,
+                "ram_peak_mib": 111.73
+              },
+              {
+                "ts": 1797622019290,
+                "cpu_millicores": 501.54,
+                "throttled_pct": 96.48,
+                "ram_mib": 111.13,
+                "ram_anon_mib": 100.86,
+                "ram_peak_mib": 111.73
+              },
+              {
+                "ts": 1797622020292,
+                "cpu_millicores": 492.31,
+                "throttled_pct": 100,
+                "ram_mib": 110.71,
+                "ram_anon_mib": 100.45,
+                "ram_peak_mib": 114.99
+              },
+              {
+                "ts": 1797622021292,
+                "cpu_millicores": 495.67,
+                "throttled_pct": 100,
+                "ram_mib": 111.15,
+                "ram_anon_mib": 100.77,
+                "ram_peak_mib": 114.99
+              },
+              {
+                "ts": 1797622022293,
+                "cpu_millicores": 515.97,
+                "throttled_pct": 100,
+                "ram_mib": 111.57,
+                "ram_anon_mib": 100.88,
+                "ram_peak_mib": 114.99
+              }
+            ]
+          },
+          "pod_restarted": false
+        },
+        {
+          "concurrency": 200,
+          "load": {
+            "url": "http://192.168.64.2:3002/api/simple?name=benchmark",
+            "mode": "simple",
+            "concurrency": 200,
+            "duration_sec": 6.068,
+            "total_requests": 10909,
+            "success_requests": 10903,
+            "error_requests": 6,
+            "timeout_requests": 6,
+            "error_rate_pct": 0.055,
+            "rps": 1797.705,
+            "success_rps": 1796.717,
+            "bytes_read": 948561,
+            "throughput_mb_s": 0.149,
+            "latency_ms": {
+              "min": 0.486,
+              "mean": 108.195,
+              "p50": 83.523,
+              "p90": 138.042,
+              "p95": 164.283,
+              "p99": 968.152,
+              "max": 4971.946
+            },
+            "status_codes": {
+              "200": 10903,
+              "408": 6
+            }
+          },
+          "resources": {
+            "sample_count": 6,
+            "cpu_millicores": {
+              "avg": 494.6,
+              "min": 476.73,
+              "max": 501.13,
+              "p95": 501.13
+            },
+            "throttled_pct": {
+              "avg": 30.22,
+              "max": 36.26
+            },
+            "ram_mib": {
+              "avg": 121.15,
+              "min": 119.05,
+              "max": 122.55
+            },
+            "ram_anon_mib": {
+              "avg": 109.73,
+              "max": 110.98
+            },
+            "samples": [
+              {
+                "ts": 1797622025988,
+                "cpu_millicores": 493.37,
+                "throttled_pct": 27.21,
+                "ram_mib": 119.05,
+                "ram_anon_mib": 108.31,
+                "ram_peak_mib": 121.91
+              },
+              {
+                "ts": 1797622026991,
+                "cpu_millicores": 498.99,
+                "throttled_pct": 29.15,
+                "ram_mib": 120.22,
+                "ram_anon_mib": 109.27,
+                "ram_peak_mib": 121.91
+              },
+              {
+                "ts": 1797622027992,
+                "cpu_millicores": 501.13,
+                "throttled_pct": 28.26,
+                "ram_mib": 120.54,
+                "ram_anon_mib": 109.05,
+                "ram_peak_mib": 121.91
+              },
+              {
+                "ts": 1797622028993,
+                "cpu_millicores": 499.49,
+                "throttled_pct": 28.49,
+                "ram_mib": 122.04,
+                "ram_anon_mib": 110.2,
+                "ram_peak_mib": 122.13
+              },
+              {
+                "ts": 1797622029993,
+                "cpu_millicores": 497.9,
+                "throttled_pct": 31.94,
+                "ram_mib": 122.55,
+                "ram_anon_mib": 110.57,
+                "ram_peak_mib": 123
+              },
+              {
+                "ts": 1797622031042,
+                "cpu_millicores": 476.73,
+                "throttled_pct": 36.26,
+                "ram_mib": 122.51,
+                "ram_anon_mib": 110.98,
+                "ram_peak_mib": 127.67
+              }
+            ]
+          },
+          "pod_restarted": false
+        },
+        {
+          "concurrency": 400,
+          "load": {
+            "url": "http://192.168.64.2:3002/api/simple?name=benchmark",
+            "mode": "simple",
+            "concurrency": 400,
+            "duration_sec": 6.273,
+            "total_requests": 11981,
+            "success_requests": 11784,
+            "error_requests": 197,
+            "timeout_requests": 197,
+            "error_rate_pct": 1.644,
+            "rps": 1909.841,
+            "success_rps": 1878.438,
+            "bytes_read": 1025208,
+            "throughput_mb_s": 0.156,
+            "latency_ms": {
+              "min": 0.587,
+              "mean": 124.868,
+              "p50": 90.442,
+              "p90": 144.559,
+              "p95": 179.844,
+              "p99": 1248.723,
+              "max": 4982.165
+            },
+            "status_codes": {
+              "200": 11784,
+              "408": 197
+            }
+          },
+          "resources": {
+            "sample_count": 7,
+            "cpu_millicores": {
+              "avg": 497.48,
+              "min": 489.18,
+              "max": 511.81,
+              "p95": 511.81
+            },
+            "throttled_pct": {
+              "avg": 42.47,
+              "max": 51.16
+            },
+            "ram_mib": {
+              "avg": 132.54,
+              "min": 130.36,
+              "max": 134.29
+            },
+            "ram_anon_mib": {
+              "avg": 119.81,
+              "max": 121.09
+            },
+            "samples": [
+              {
+                "ts": 1797622034686,
+                "cpu_millicores": 491.64,
+                "throttled_pct": 31.68,
+                "ram_mib": 130.36,
+                "ram_anon_mib": 118.77,
+                "ram_peak_mib": 133.3
+              },
+              {
+                "ts": 1797622035687,
+                "cpu_millicores": 493.16,
+                "throttled_pct": 41,
+                "ram_mib": 131.86,
+                "ram_anon_mib": 119.47,
+                "ram_peak_mib": 136.25
+              },
+              {
+                "ts": 1797622036687,
+                "cpu_millicores": 501.48,
+                "throttled_pct": 51.16,
+                "ram_mib": 132.13,
+                "ram_anon_mib": 119.67,
+                "ram_peak_mib": 136.39
+              },
+              {
+                "ts": 1797622037689,
+                "cpu_millicores": 493.76,
+                "throttled_pct": 45.32,
+                "ram_mib": 132.71,
+                "ram_anon_mib": 119.74,
+                "ram_peak_mib": 136.39
+              },
+              {
+                "ts": 1797622038689,
+                "cpu_millicores": 511.81,
+                "throttled_pct": 38.55,
+                "ram_mib": 134.29,
+                "ram_anon_mib": 121.09,
+                "ram_peak_mib": 136.39
+              },
+              {
+                "ts": 1797622039691,
+                "cpu_millicores": 489.18,
+                "throttled_pct": 49.8,
+                "ram_mib": 133.39,
+                "ram_anon_mib": 120.1,
+                "ram_peak_mib": 138.42
+              },
+              {
+                "ts": 1797622040692,
+                "cpu_millicores": 501.3,
+                "throttled_pct": 39.77,
+                "ram_mib": 133.07,
+                "ram_anon_mib": 119.8,
+                "ram_peak_mib": 138.42
+              }
+            ]
+          },
+          "pod_restarted": false
+        }
+      ],
+      "medium": [
+        {
+          "concurrency": 1,
+          "load": {
+            "url": "http://192.168.64.2:3002/api/medium",
+            "mode": "medium",
+            "concurrency": 1,
+            "duration_sec": 6.001,
+            "total_requests": 2938,
+            "success_requests": 2938,
+            "error_requests": 0,
+            "timeout_requests": 0,
+            "error_rate_pct": 0,
+            "rps": 489.612,
+            "success_rps": 489.612,
+            "bytes_read": 4495140,
+            "throughput_mb_s": 0.714,
+            "latency_ms": {
+              "min": 0.579,
+              "mean": 1.831,
+              "p50": 0.827,
+              "p90": 1.148,
+              "p95": 1.591,
+              "p99": 28.396,
+              "max": 67.997
+            },
+            "status_codes": {
+              "200": 2938
+            }
+          },
+          "resources": {
+            "sample_count": 6,
+            "cpu_millicores": {
+              "avg": 499.32,
+              "min": 494.63,
+              "max": 501.7,
+              "p95": 501.7
+            },
+            "throttled_pct": {
+              "avg": 37.76,
+              "max": 45.52
+            },
+            "ram_mib": {
+              "avg": 152.97,
+              "min": 151.08,
+              "max": 154.61
+            },
+            "ram_anon_mib": {
+              "avg": 140.06,
+              "max": 141.77
+            },
+            "samples": [
+              {
+                "ts": 1797622063673,
+                "cpu_millicores": 494.63,
+                "throttled_pct": 29.3,
+                "ram_mib": 151.08,
+                "ram_anon_mib": 138.41,
+                "ram_peak_mib": 152.99
+              },
+              {
+                "ts": 1797622064674,
+                "cpu_millicores": 499.06,
+                "throttled_pct": 35.36,
+                "ram_mib": 152.35,
+                "ram_anon_mib": 139.21,
+                "ram_peak_mib": 154.99
+              },
+              {
+                "ts": 1797622065674,
+                "cpu_millicores": 500.3,
+                "throttled_pct": 34.44,
+                "ram_mib": 152.54,
+                "ram_anon_mib": 139.31,
+                "ram_peak_mib": 155.42
+              },
+              {
+                "ts": 1797622066674,
+                "cpu_millicores": 501.7,
+                "throttled_pct": 45.52,
+                "ram_mib": 154.42,
+                "ram_anon_mib": 141.6,
+                "ram_peak_mib": 155.42
+              },
+              {
+                "ts": 1797622067675,
+                "cpu_millicores": 498.56,
+                "throttled_pct": 38.47,
+                "ram_mib": 152.81,
+                "ram_anon_mib": 140.04,
+                "ram_peak_mib": 157.66
+              },
+              {
+                "ts": 1797622068675,
+                "cpu_millicores": 501.69,
+                "throttled_pct": 43.46,
+                "ram_mib": 154.61,
+                "ram_anon_mib": 141.77,
+                "ram_peak_mib": 158.31
+              }
+            ]
+          },
+          "pod_restarted": false
+        },
+        {
+          "concurrency": 5,
+          "load": {
+            "url": "http://192.168.64.2:3002/api/medium",
+            "mode": "medium",
+            "concurrency": 5,
+            "duration_sec": 6.068,
+            "total_requests": 1516,
+            "success_requests": 1516,
+            "error_requests": 0,
+            "timeout_requests": 0,
+            "error_rate_pct": 0,
+            "rps": 249.815,
+            "success_rps": 249.815,
+            "bytes_read": 2319480,
+            "throughput_mb_s": 0.365,
+            "latency_ms": {
+              "min": 0.635,
+              "mean": 17.958,
+              "p50": 2.005,
+              "p90": 81.346,
+              "p95": 86.58,
+              "p99": 94.819,
+              "max": 199.777
+            },
+            "status_codes": {
+              "200": 1516
+            }
+          },
+          "resources": {
+            "sample_count": 6,
+            "cpu_millicores": {
+              "avg": 490.78,
+              "min": 474.84,
+              "max": 506.15,
+              "p95": 506.15
+            },
+            "throttled_pct": {
+              "avg": 86.27,
+              "max": 100
+            },
+            "ram_mib": {
+              "avg": 163.94,
+              "min": 162.54,
+              "max": 166.31
+            },
+            "ram_anon_mib": {
+              "avg": 150.31,
+              "max": 152.82
+            },
+            "samples": [
+              {
+                "ts": 1797622072286,
+                "cpu_millicores": 490.09,
+                "throttled_pct": 100,
+                "ram_mib": 162.93,
+                "ram_anon_mib": 149.49,
+                "ram_peak_mib": 172.3
+              },
+              {
+                "ts": 1797622073292,
+                "cpu_millicores": 478.45,
+                "throttled_pct": 100,
+                "ram_mib": 162.54,
+                "ram_anon_mib": 148.71,
+                "ram_peak_mib": 172.3
+              },
+              {
+                "ts": 1797622074293,
+                "cpu_millicores": 504.71,
+                "throttled_pct": 100,
+                "ram_mib": 163.67,
+                "ram_anon_mib": 150.25,
+                "ram_peak_mib": 172.3
+              },
+              {
+                "ts": 1797622075347,
+                "cpu_millicores": 474.84,
+                "throttled_pct": 100,
+                "ram_mib": 164.52,
+                "ram_anon_mib": 150.95,
+                "ram_peak_mib": 172.3
+              },
+              {
+                "ts": 1797622076370,
+                "cpu_millicores": 490.45,
+                "throttled_pct": 57.54,
+                "ram_mib": 163.67,
+                "ram_anon_mib": 149.66,
+                "ram_peak_mib": 172.3
+              },
+              {
+                "ts": 1797622077372,
+                "cpu_millicores": 506.15,
+                "throttled_pct": 60.08,
+                "ram_mib": 166.31,
+                "ram_anon_mib": 152.82,
+                "ram_peak_mib": 172.3
+              }
+            ]
+          },
+          "pod_restarted": false
+        },
+        {
+          "concurrency": 15,
+          "load": {
+            "url": "http://192.168.64.2:3002/api/medium",
+            "mode": "medium",
+            "concurrency": 15,
+            "duration_sec": 6.092,
+            "total_requests": 1464,
+            "success_requests": 1464,
+            "error_requests": 0,
+            "timeout_requests": 0,
+            "error_rate_pct": 0,
+            "rps": 240.306,
+            "success_rps": 240.306,
+            "bytes_read": 2239920,
+            "throughput_mb_s": 0.351,
+            "latency_ms": {
+              "min": 1.294,
+              "mean": 54.648,
+              "p50": 63.01,
+              "p90": 102.322,
+              "p95": 109.898,
+              "p99": 197.975,
+              "max": 212.111
+            },
+            "status_codes": {
+              "200": 1464
+            }
+          },
+          "resources": {
+            "sample_count": 6,
+            "cpu_millicores": {
+              "avg": 494.25,
+              "min": 468.61,
+              "max": 510.4,
+              "p95": 510.4
+            },
+            "throttled_pct": {
+              "avg": 100,
+              "max": 100
+            },
+            "ram_mib": {
+              "avg": 174.86,
+              "min": 173.68,
+              "max": 177.24
+            },
+            "ram_anon_mib": {
+              "avg": 160.22,
+              "max": 162.36
+            },
+            "samples": [
+              {
+                "ts": 1797622080989,
+                "cpu_millicores": 488.47,
+                "throttled_pct": 100,
+                "ram_mib": 173.89,
+                "ram_anon_mib": 159.29,
+                "ram_peak_mib": 176.85
+              },
+              {
+                "ts": 1797622082074,
+                "cpu_millicores": 468.61,
+                "throttled_pct": 100,
+                "ram_mib": 174.61,
+                "ram_anon_mib": 160.26,
+                "ram_peak_mib": 177.37
+              },
+              {
+                "ts": 1797622083073,
+                "cpu_millicores": 497.81,
+                "throttled_pct": 100,
+                "ram_mib": 177.24,
+                "ram_anon_mib": 162.36,
+                "ram_peak_mib": 180.25
+              },
+              {
+                "ts": 1797622084076,
+                "cpu_millicores": 510.4,
+                "throttled_pct": 100,
+                "ram_mib": 173.68,
+                "ram_anon_mib": 158.93,
+                "ram_peak_mib": 180.25
+              },
+              {
+                "ts": 1797622085079,
+                "cpu_millicores": 503.37,
+                "throttled_pct": 100,
+                "ram_mib": 174.14,
+                "ram_anon_mib": 159.35,
+                "ram_peak_mib": 180.25
+              },
+              {
+                "ts": 1797622086081,
+                "cpu_millicores": 496.81,
+                "throttled_pct": 100,
+                "ram_mib": 175.62,
+                "ram_anon_mib": 161.1,
+                "ram_peak_mib": 180.25
+              }
+            ]
+          },
+          "pod_restarted": false
+        },
+        {
+          "concurrency": 30,
+          "load": {
+            "url": "http://192.168.64.2:3002/api/medium",
+            "mode": "medium",
+            "concurrency": 30,
+            "duration_sec": 6.167,
+            "total_requests": 1508,
+            "success_requests": 1508,
+            "error_requests": 0,
+            "timeout_requests": 0,
+            "error_rate_pct": 0,
+            "rps": 244.512,
+            "success_rps": 244.512,
+            "bytes_read": 2307240,
+            "throughput_mb_s": 0.357,
+            "latency_ms": {
+              "min": 1.798,
+              "mean": 103.804,
+              "p50": 94.463,
+              "p90": 201.804,
+              "p95": 289.744,
+              "p99": 407.482,
+              "max": 593.232
+            },
+            "status_codes": {
+              "200": 1508
+            }
+          },
+          "resources": {
+            "sample_count": 6,
+            "cpu_millicores": {
+              "avg": 499.29,
+              "min": 475.92,
+              "max": 507.42,
+              "p95": 507.42
+            },
+            "throttled_pct": {
+              "avg": 91.76,
+              "max": 100
+            },
+            "ram_mib": {
+              "avg": 185.06,
+              "min": 184.25,
+              "max": 186.3
+            },
+            "ram_anon_mib": {
+              "avg": 169.41,
+              "max": 170.87
+            },
+            "samples": [
+              {
+                "ts": 1797622089770,
+                "cpu_millicores": 475.92,
+                "throttled_pct": 100,
+                "ram_mib": 185.54,
+                "ram_anon_mib": 169.89,
+                "ram_peak_mib": 187.21
+              },
+              {
+                "ts": 1797622090772,
+                "cpu_millicores": 507.42,
+                "throttled_pct": 100,
+                "ram_mib": 184.65,
+                "ram_anon_mib": 168.88,
+                "ram_peak_mib": 189.08
+              },
+              {
+                "ts": 1797622091773,
+                "cpu_millicores": 503.44,
+                "throttled_pct": 100,
+                "ram_mib": 184.74,
+                "ram_anon_mib": 168.92,
+                "ram_peak_mib": 189.08
+              },
+              {
+                "ts": 1797622092775,
+                "cpu_millicores": 501.68,
+                "throttled_pct": 95.97,
+                "ram_mib": 184.25,
+                "ram_anon_mib": 168.7,
+                "ram_peak_mib": 189.36
+              },
+              {
+                "ts": 1797622093776,
+                "cpu_millicores": 504.96,
+                "throttled_pct": 66.91,
+                "ram_mib": 186.3,
+                "ram_anon_mib": 170.87,
+                "ram_peak_mib": 190.02
+              },
+              {
+                "ts": 1797622094778,
+                "cpu_millicores": 502.33,
+                "throttled_pct": 87.69,
+                "ram_mib": 184.87,
+                "ram_anon_mib": 169.2,
+                "ram_peak_mib": 190.02
+              }
+            ]
+          },
+          "pod_restarted": false
+        },
+        {
+          "concurrency": 60,
+          "load": {
+            "url": "http://192.168.64.2:3002/api/medium",
+            "mode": "medium",
+            "concurrency": 60,
+            "duration_sec": 6.078,
+            "total_requests": 1451,
+            "success_requests": 1451,
+            "error_requests": 0,
+            "timeout_requests": 0,
+            "error_rate_pct": 0,
+            "rps": 238.713,
+            "success_rps": 238.713,
+            "bytes_read": 2220030,
+            "throughput_mb_s": 0.348,
+            "latency_ms": {
+              "min": 2.373,
+              "mean": 216.994,
+              "p50": 183.328,
+              "p90": 411.38,
+              "p95": 507.181,
+              "p99": 1284.611,
+              "max": 1580.692
+            },
+            "status_codes": {
+              "200": 1451
+            }
+          },
+          "resources": {
+            "sample_count": 6,
+            "cpu_millicores": {
+              "avg": 493.99,
+              "min": 467.65,
+              "max": 503.99,
+              "p95": 503.99
+            },
+            "throttled_pct": {
+              "avg": 100,
+              "max": 100
+            },
+            "ram_mib": {
+              "avg": 195.91,
+              "min": 192.38,
+              "max": 198.63
+            },
+            "ram_anon_mib": {
+              "avg": 179.18,
+              "max": 181.97
+            },
+            "samples": [
+              {
+                "ts": 1797622098485,
+                "cpu_millicores": 503.99,
+                "throttled_pct": 100,
+                "ram_mib": 192.38,
+                "ram_anon_mib": 176.11,
+                "ram_peak_mib": 196.75
+              },
+              {
+                "ts": 1797622099487,
+                "cpu_millicores": 498.29,
+                "throttled_pct": 100,
+                "ram_mib": 194.94,
+                "ram_anon_mib": 178.17,
+                "ram_peak_mib": 197.23
+              },
+              {
+                "ts": 1797622100568,
+                "cpu_millicores": 467.65,
+                "throttled_pct": 100,
+                "ram_mib": 195.6,
+                "ram_anon_mib": 178.82,
+                "ram_peak_mib": 199.34
+              },
+              {
+                "ts": 1797622101569,
+                "cpu_millicores": 491.84,
+                "throttled_pct": 100,
+                "ram_mib": 198.5,
+                "ram_anon_mib": 181.84,
+                "ram_peak_mib": 201.29
+              },
+              {
+                "ts": 1797622102571,
+                "cpu_millicores": 500.44,
+                "throttled_pct": 100,
+                "ram_mib": 198.63,
+                "ram_anon_mib": 181.97,
+                "ram_peak_mib": 202.78
+              },
+              {
+                "ts": 1797622103571,
+                "cpu_millicores": 501.75,
+                "throttled_pct": 100,
+                "ram_mib": 195.38,
+                "ram_anon_mib": 178.16,
+                "ram_peak_mib": 202.78
+              }
+            ]
+          },
+          "pod_restarted": false
+        },
+        {
+          "concurrency": 100,
+          "load": {
+            "url": "http://192.168.64.2:3002/api/medium",
+            "mode": "medium",
+            "concurrency": 100,
+            "duration_sec": 6.393,
+            "total_requests": 1367,
+            "success_requests": 1367,
+            "error_requests": 0,
+            "timeout_requests": 0,
+            "error_rate_pct": 0,
+            "rps": 213.84,
+            "success_rps": 213.84,
+            "bytes_read": 2091510,
+            "throughput_mb_s": 0.312,
+            "latency_ms": {
+              "min": 5.549,
+              "mean": 377.097,
+              "p50": 318.162,
+              "p90": 691.309,
+              "p95": 712.49,
+              "p99": 904.813,
+              "max": 1405.111
+            },
+            "status_codes": {
+              "200": 1367
+            }
+          },
+          "resources": {
+            "sample_count": 7,
+            "cpu_millicores": {
+              "avg": 494.46,
+              "min": 460.06,
+              "max": 521.5,
+              "p95": 521.5
+            },
+            "throttled_pct": {
+              "avg": 100,
+              "max": 100
+            },
+            "ram_mib": {
+              "avg": 212.23,
+              "min": 201.56,
+              "max": 216.54
+            },
+            "ram_anon_mib": {
+              "avg": 194.13,
+              "max": 198.66
+            },
+            "samples": [
+              {
+                "ts": 1797622107268,
+                "cpu_millicores": 460.06,
+                "throttled_pct": 100,
+                "ram_mib": 201.56,
+                "ram_anon_mib": 184.12,
+                "ram_peak_mib": 206.68
+              },
+              {
+                "ts": 1797622108279,
+                "cpu_millicores": 521.5,
+                "throttled_pct": 100,
+                "ram_mib": 211.32,
+                "ram_anon_mib": 192.97,
+                "ram_peak_mib": 216.49
+              },
+              {
+                "ts": 1797622109279,
+                "cpu_millicores": 516.12,
+                "throttled_pct": 100,
+                "ram_mib": 215.3,
+                "ram_anon_mib": 196.79,
+                "ram_peak_mib": 216.49
+              },
+              {
+                "ts": 1797622110368,
+                "cpu_millicores": 469.04,
+                "throttled_pct": 100,
+                "ram_mib": 213.59,
+                "ram_anon_mib": 195.22,
+                "ram_peak_mib": 217.13
+              },
+              {
+                "ts": 1797622111371,
+                "cpu_millicores": 504.32,
+                "throttled_pct": 100,
+                "ram_mib": 213.5,
+                "ram_anon_mib": 195.57,
+                "ram_peak_mib": 217.99
+              },
+              {
+                "ts": 1797622112371,
+                "cpu_millicores": 493.04,
+                "throttled_pct": 100,
+                "ram_mib": 213.8,
+                "ram_anon_mib": 195.59,
+                "ram_peak_mib": 219.36
+              },
+              {
+                "ts": 1797622113373,
+                "cpu_millicores": 497.13,
+                "throttled_pct": 100,
+                "ram_mib": 216.54,
+                "ram_anon_mib": 198.66,
+                "ram_peak_mib": 219.36
+              }
+            ]
+          },
+          "pod_restarted": false
+        },
+        {
+          "concurrency": 200,
+          "load": {
+            "url": "http://192.168.64.2:3002/api/medium",
+            "mode": "medium",
+            "concurrency": 200,
+            "duration_sec": 6.698,
+            "total_requests": 1496,
+            "success_requests": 1412,
+            "error_requests": 84,
+            "timeout_requests": 83,
+            "error_rate_pct": 5.615,
+            "rps": 223.338,
+            "success_rps": 210.797,
+            "bytes_read": 2160360,
+            "throughput_mb_s": 0.308,
+            "latency_ms": {
+              "min": 2.538,
+              "mean": 550.255,
+              "p50": 390.379,
+              "p90": 1496.211,
+              "p95": 1686.736,
+              "p99": 2676.109,
+              "max": 4570.647
+            },
+            "status_codes": {
+              "200": 1413,
+              "408": 83
+            }
+          },
+          "resources": {
+            "sample_count": 7,
+            "cpu_millicores": {
+              "avg": 498.59,
+              "min": 480.07,
+              "max": 515.37,
+              "p95": 515.37
+            },
+            "throttled_pct": {
+              "avg": 100,
+              "max": 100
+            },
+            "ram_mib": {
+              "avg": 219.63,
+              "min": 212.59,
+              "max": 223.8
+            },
+            "ram_anon_mib": {
+              "avg": 200.81,
+              "max": 204.93
+            },
+            "samples": [
+              {
+                "ts": 1797622116282,
+                "cpu_millicores": 497.26,
+                "throttled_pct": 100,
+                "ram_mib": 212.59,
+                "ram_anon_mib": 194.6,
+                "ram_peak_mib": 219.36
+              },
+              {
+                "ts": 1797622117371,
+                "cpu_millicores": 480.07,
+                "throttled_pct": 100,
+                "ram_mib": 218.43,
+                "ram_anon_mib": 199.98,
+                "ram_peak_mib": 219.66
+              },
+              {
+                "ts": 1797622118370,
+                "cpu_millicores": 487.46,
+                "throttled_pct": 100,
+                "ram_mib": 217.57,
+                "ram_anon_mib": 198.54,
+                "ram_peak_mib": 221.32
+              },
+              {
+                "ts": 1797622119375,
+                "cpu_millicores": 507.42,
+                "throttled_pct": 100,
+                "ram_mib": 221.42,
+                "ram_anon_mib": 202.5,
+                "ram_peak_mib": 227.16
+              },
+              {
+                "ts": 1797622120373,
+                "cpu_millicores": 496.16,
+                "throttled_pct": 100,
+                "ram_mib": 222.9,
+                "ram_anon_mib": 203.27,
+                "ram_peak_mib": 227.16
+              },
+              {
+                "ts": 1797622121375,
+                "cpu_millicores": 506.38,
+                "throttled_pct": 100,
+                "ram_mib": 223.8,
+                "ram_anon_mib": 204.93,
+                "ram_peak_mib": 227.16
+              },
+              {
+                "ts": 1797622122376,
+                "cpu_millicores": 515.37,
+                "throttled_pct": 100,
+                "ram_mib": 220.67,
+                "ram_anon_mib": 201.82,
+                "ram_peak_mib": 227.9
+              }
+            ]
+          },
+          "pod_restarted": false
+        }
+      ],
+      "complex": [
+        {
+          "concurrency": 1,
+          "load": {
+            "url": "http://192.168.64.2:3002/api/complex?width=480&height=360&quality=80&blur=2",
+            "mode": "complex",
+            "concurrency": 1,
+            "duration_sec": 8.011,
+            "total_requests": 203,
+            "success_requests": 203,
+            "error_requests": 0,
+            "timeout_requests": 0,
+            "error_rate_pct": 0,
+            "rps": 25.34,
+            "success_rps": 25.34,
+            "bytes_read": 5101187,
+            "throughput_mb_s": 0.607,
+            "latency_ms": {
+              "min": 16.879,
+              "mean": 39.316,
+              "p50": 21.272,
+              "p90": 71.936,
+              "p95": 73.322,
+              "p99": 75.664,
+              "max": 79.568
+            },
+            "status_codes": {
+              "200": 203
+            }
+          },
+          "resources": {
+            "sample_count": 8,
+            "cpu_millicores": {
+              "avg": 498.1,
+              "min": 485.22,
+              "max": 502.89,
+              "p95": 502.89
+            },
+            "throttled_pct": {
+              "avg": 2.05,
+              "max": 4.25
+            },
+            "ram_mib": {
+              "avg": 232.56,
+              "min": 230.65,
+              "max": 235.98
+            },
+            "ram_anon_mib": {
+              "avg": 213.56,
+              "max": 216.87
+            },
+            "samples": [
+              {
+                "ts": 1797622145973,
+                "cpu_millicores": 485.22,
+                "throttled_pct": 1.02,
+                "ram_mib": 230.65,
+                "ram_anon_mib": 211.28,
+                "ram_peak_mib": 236.65
+              },
+              {
+                "ts": 1797622146974,
+                "cpu_millicores": 496.44,
+                "throttled_pct": 1.87,
+                "ram_mib": 231.87,
+                "ram_anon_mib": 213.05,
+                "ram_peak_mib": 238.02
+              },
+              {
+                "ts": 1797622147974,
+                "cpu_millicores": 502.52,
+                "throttled_pct": 1,
+                "ram_mib": 230.68,
+                "ram_anon_mib": 211.75,
+                "ram_peak_mib": 238.02
+              },
+              {
+                "ts": 1797622148975,
+                "cpu_millicores": 502.89,
+                "throttled_pct": 1.1,
+                "ram_mib": 232.65,
+                "ram_anon_mib": 213.89,
+                "ram_peak_mib": 238.28
+              },
+              {
+                "ts": 1797622149976,
+                "cpu_millicores": 498.19,
+                "throttled_pct": 1.41,
+                "ram_mib": 231.92,
+                "ram_anon_mib": 213.21,
+                "ram_peak_mib": 238.28
+              },
+              {
+                "ts": 1797622150977,
+                "cpu_millicores": 499.61,
+                "throttled_pct": 4.25,
+                "ram_mib": 233.87,
+                "ram_anon_mib": 214.67,
+                "ram_peak_mib": 239.44
+              },
+              {
+                "ts": 1797622151979,
+                "cpu_millicores": 501.97,
+                "throttled_pct": 3.9,
+                "ram_mib": 232.89,
+                "ram_anon_mib": 213.72,
+                "ram_peak_mib": 239.44
+              },
+              {
+                "ts": 1797622152980,
+                "cpu_millicores": 497.92,
+                "throttled_pct": 1.88,
+                "ram_mib": 235.98,
+                "ram_anon_mib": 216.87,
+                "ram_peak_mib": 239.56
+              }
+            ]
+          },
+          "pod_restarted": false
+        },
+        {
+          "concurrency": 2,
+          "load": {
+            "url": "http://192.168.64.2:3002/api/complex?width=480&height=360&quality=80&blur=2",
+            "mode": "complex",
+            "concurrency": 2,
+            "duration_sec": 8.074,
+            "total_requests": 130,
+            "success_requests": 130,
+            "error_requests": 0,
+            "timeout_requests": 0,
+            "error_rate_pct": 0,
+            "rps": 16.1,
+            "success_rps": 16.1,
+            "bytes_read": 3266770,
+            "throughput_mb_s": 0.386,
+            "latency_ms": {
+              "min": 17.904,
+              "mean": 123.516,
+              "p50": 100.518,
+              "p90": 199.512,
+              "p95": 298.441,
+              "p99": 380.745,
+              "max": 381.516
+            },
+            "status_codes": {
+              "200": 130
+            }
+          },
+          "resources": {
+            "sample_count": 9,
+            "cpu_millicores": {
+              "avg": 497.43,
+              "min": 482.6,
+              "max": 510.13,
+              "p95": 510.13
+            },
+            "throttled_pct": {
+              "avg": 100,
+              "max": 100
+            },
+            "ram_mib": {
+              "avg": 248.75,
+              "min": 242.62,
+              "max": 251.68
+            },
+            "ram_anon_mib": {
+              "avg": 228.69,
+              "max": 231.72
+            },
+            "samples": [
+              {
+                "ts": 1797622156675,
+                "cpu_millicores": 510.13,
+                "throttled_pct": 100,
+                "ram_mib": 251.28,
+                "ram_anon_mib": 231.18,
+                "ram_peak_mib": 253.05
+              },
+              {
+                "ts": 1797622157676,
+                "cpu_millicores": 496.23,
+                "throttled_pct": 100,
+                "ram_mib": 247.88,
+                "ram_anon_mib": 227.9,
+                "ram_peak_mib": 254.79
+              },
+              {
+                "ts": 1797622158678,
+                "cpu_millicores": 482.6,
+                "throttled_pct": 100,
+                "ram_mib": 250.48,
+                "ram_anon_mib": 230.95,
+                "ram_peak_mib": 254.79
+              },
+              {
+                "ts": 1797622159678,
+                "cpu_millicores": 495.78,
+                "throttled_pct": 100,
+                "ram_mib": 247.91,
+                "ram_anon_mib": 227.51,
+                "ram_peak_mib": 254.79
+              },
+              {
+                "ts": 1797622160678,
+                "cpu_millicores": 498.11,
+                "throttled_pct": 100,
+                "ram_mib": 249.68,
+                "ram_anon_mib": 229.55,
+                "ram_peak_mib": 254.79
+              },
+              {
+                "ts": 1797622161679,
+                "cpu_millicores": 498,
+                "throttled_pct": 100,
+                "ram_mib": 250.05,
+                "ram_anon_mib": 229.86,
+                "ram_peak_mib": 254.79
+              },
+              {
+                "ts": 1797622162680,
+                "cpu_millicores": 497.22,
+                "throttled_pct": 100,
+                "ram_mib": 247.18,
+                "ram_anon_mib": 227.21,
+                "ram_peak_mib": 254.79
+              },
+              {
+                "ts": 1797622163682,
+                "cpu_millicores": 494.25,
+                "throttled_pct": 100,
+                "ram_mib": 251.68,
+                "ram_anon_mib": 231.72,
+                "ram_peak_mib": 256.39
+              },
+              {
+                "ts": 1797622164680,
+                "cpu_millicores": 504.53,
+                "throttled_pct": 100,
+                "ram_mib": 242.62,
+                "ram_anon_mib": 222.31,
+                "ram_peak_mib": 256.39
+              }
+            ]
+          },
+          "pod_restarted": false
+        },
+        {
+          "concurrency": 4,
+          "load": {
+            "url": "http://192.168.64.2:3002/api/complex?width=480&height=360&quality=80&blur=2",
+            "mode": "complex",
+            "concurrency": 4,
+            "duration_sec": 8.332,
+            "total_requests": 90,
+            "success_requests": 90,
+            "error_requests": 0,
+            "timeout_requests": 0,
+            "error_rate_pct": 0,
+            "rps": 10.802,
+            "success_rps": 10.802,
+            "bytes_read": 2261610,
+            "throughput_mb_s": 0.259,
+            "latency_ms": {
+              "min": 97.606,
+              "mean": 363.627,
+              "p50": 361.77,
+              "p90": 600.766,
+              "p95": 699.936,
+              "p99": 800.804,
+              "max": 800.804
+            },
+            "status_codes": {
+              "200": 90
+            }
+          },
+          "resources": {
+            "sample_count": 8,
+            "cpu_millicores": {
+              "avg": 494.9,
+              "min": 480.71,
+              "max": 509.52,
+              "p95": 509.52
+            },
+            "throttled_pct": {
+              "avg": 82.47,
+              "max": 100
+            },
+            "ram_mib": {
+              "avg": 267.92,
+              "min": 265.63,
+              "max": 272.24
+            },
+            "ram_anon_mib": {
+              "avg": 247.07,
+              "max": 251.91
+            },
+            "samples": [
+              {
+                "ts": 1797622167480,
+                "cpu_millicores": 493.95,
+                "throttled_pct": 100,
+                "ram_mib": 266.09,
+                "ram_anon_mib": 245.3,
+                "ram_peak_mib": 267.99
+              },
+              {
+                "ts": 1797622168481,
+                "cpu_millicores": 496.94,
+                "throttled_pct": 72.11,
+                "ram_mib": 265.83,
+                "ram_anon_mib": 245.31,
+                "ram_peak_mib": 283.13
+              },
+              {
+                "ts": 1797622169540,
+                "cpu_millicores": 480.71,
+                "throttled_pct": 76,
+                "ram_mib": 270.37,
+                "ram_anon_mib": 249.47,
+                "ram_peak_mib": 283.13
+              },
+              {
+                "ts": 1797622170540,
+                "cpu_millicores": 499.78,
+                "throttled_pct": 100,
+                "ram_mib": 267.98,
+                "ram_anon_mib": 246.21,
+                "ram_peak_mib": 283.13
+              },
+              {
+                "ts": 1797622171543,
+                "cpu_millicores": 495.08,
+                "throttled_pct": 95.13,
+                "ram_mib": 267.36,
+                "ram_anon_mib": 246.53,
+                "ram_peak_mib": 283.13
+              },
+              {
+                "ts": 1797622172572,
+                "cpu_millicores": 509.52,
+                "throttled_pct": 78.79,
+                "ram_mib": 272.24,
+                "ram_anon_mib": 251.91,
+                "ram_peak_mib": 283.13
+              },
+              {
+                "ts": 1797622173641,
+                "cpu_millicores": 486.97,
+                "throttled_pct": 68.76,
+                "ram_mib": 267.84,
+                "ram_anon_mib": 247.07,
+                "ram_peak_mib": 283.13
+              },
+              {
+                "ts": 1797622174644,
+                "cpu_millicores": 496.27,
+                "throttled_pct": 69.01,
+                "ram_mib": 265.63,
+                "ram_anon_mib": 244.76,
+                "ram_peak_mib": 283.13
+              }
+            ]
+          },
+          "pod_restarted": false
+        },
+        {
+          "concurrency": 8,
+          "load": {
+            "url": "http://192.168.64.2:3002/api/complex?width=480&height=360&quality=80&blur=2",
+            "mode": "complex",
+            "concurrency": 8,
+            "duration_sec": 8.622,
+            "total_requests": 83,
+            "success_requests": 83,
+            "error_requests": 0,
+            "timeout_requests": 0,
+            "error_rate_pct": 0,
+            "rps": 9.627,
+            "success_rps": 9.627,
+            "bytes_read": 2085707,
+            "throughput_mb_s": 0.231,
+            "latency_ms": {
+              "min": 106.188,
+              "mean": 813.883,
+              "p50": 795.065,
+              "p90": 1313.41,
+              "p95": 1371.526,
+              "p99": 1527.664,
+              "max": 1527.664
+            },
+            "status_codes": {
+              "200": 83
+            }
+          },
+          "resources": {
+            "sample_count": 9,
+            "cpu_millicores": {
+              "avg": 501.87,
+              "min": 480.88,
+              "max": 524.58,
+              "p95": 524.58
+            },
+            "throttled_pct": {
+              "avg": 99.94,
+              "max": 100
+            },
+            "ram_mib": {
+              "avg": 295.55,
+              "min": 285.74,
+              "max": 308.88
+            },
+            "ram_anon_mib": {
+              "avg": 273.48,
+              "max": 287.14
+            },
+            "samples": [
+              {
+                "ts": 1797622178670,
+                "cpu_millicores": 500.25,
+                "throttled_pct": 100,
+                "ram_mib": 287.5,
+                "ram_anon_mib": 264.13,
+                "ram_peak_mib": 300.41
+              },
+              {
+                "ts": 1797622179674,
+                "cpu_millicores": 524.58,
+                "throttled_pct": 100,
+                "ram_mib": 301.64,
+                "ram_anon_mib": 279.86,
+                "ram_peak_mib": 305.38
+              },
+              {
+                "ts": 1797622180675,
+                "cpu_millicores": 495.74,
+                "throttled_pct": 100,
+                "ram_mib": 294.72,
+                "ram_anon_mib": 272.51,
+                "ram_peak_mib": 308.35
+              },
+              {
+                "ts": 1797622181676,
+                "cpu_millicores": 489.48,
+                "throttled_pct": 99.48,
+                "ram_mib": 285.74,
+                "ram_anon_mib": 263.98,
+                "ram_peak_mib": 316.31
+              },
+              {
+                "ts": 1797622182677,
+                "cpu_millicores": 506.49,
+                "throttled_pct": 100,
+                "ram_mib": 308.88,
+                "ram_anon_mib": 287.14,
+                "ram_peak_mib": 316.31
+              },
+              {
+                "ts": 1797622183742,
+                "cpu_millicores": 480.88,
+                "throttled_pct": 100,
+                "ram_mib": 298.45,
+                "ram_anon_mib": 276.63,
+                "ram_peak_mib": 316.31
+              },
+              {
+                "ts": 1797622184768,
+                "cpu_millicores": 500.64,
+                "throttled_pct": 100,
+                "ram_mib": 288.79,
+                "ram_anon_mib": 267.25,
+                "ram_peak_mib": 316.31
+              },
+              {
+                "ts": 1797622185770,
+                "cpu_millicores": 500.47,
+                "throttled_pct": 100,
+                "ram_mib": 291.44,
+                "ram_anon_mib": 269.23,
+                "ram_peak_mib": 316.31
+              },
+              {
+                "ts": 1797622186779,
+                "cpu_millicores": 518.3,
+                "throttled_pct": 100,
+                "ram_mib": 302.76,
+                "ram_anon_mib": 280.63,
+                "ram_peak_mib": 316.31
+              }
+            ]
+          },
+          "pod_restarted": false
+        },
+        {
+          "concurrency": 16,
+          "load": {
+            "url": "http://192.168.64.2:3002/api/complex?width=480&height=360&quality=80&blur=2",
+            "mode": "complex",
+            "concurrency": 16,
+            "duration_sec": 9.083,
+            "total_requests": 85,
+            "success_requests": 85,
+            "error_requests": 0,
+            "timeout_requests": 0,
+            "error_rate_pct": 0,
+            "rps": 9.359,
+            "success_rps": 9.359,
+            "bytes_read": 2135965,
+            "throughput_mb_s": 0.224,
+            "latency_ms": {
+              "min": 201.539,
+              "mean": 1632.115,
+              "p50": 1396.615,
+              "p90": 3198.048,
+              "p95": 3673.533,
+              "p99": 4165.872,
+              "max": 4165.872
+            },
+            "status_codes": {
+              "200": 85
+            }
+          },
+          "resources": {
+            "sample_count": 9,
+            "cpu_millicores": {
+              "avg": 497.86,
+              "min": 467.62,
+              "max": 513.03,
+              "p95": 513.03
+            },
+            "throttled_pct": {
+              "avg": 100,
+              "max": 100
+            },
+            "ram_mib": {
+              "avg": 331.05,
+              "min": 317.76,
+              "max": 350.93
+            },
+            "ram_anon_mib": {
+              "avg": 307.87,
+              "max": 327.61
+            },
+            "samples": [
+              {
+                "ts": 1797622189871,
+                "cpu_millicores": 486.78,
+                "throttled_pct": 100,
+                "ram_mib": 345.37,
+                "ram_anon_mib": 321.79,
+                "ram_peak_mib": 345.53
+              },
+              {
+                "ts": 1797622190874,
+                "cpu_millicores": 511.25,
+                "throttled_pct": 100,
+                "ram_mib": 350.93,
+                "ram_anon_mib": 327.61,
+                "ram_peak_mib": 365.89
+              },
+              {
+                "ts": 1797622191876,
+                "cpu_millicores": 507.89,
+                "throttled_pct": 100,
+                "ram_mib": 330.55,
+                "ram_anon_mib": 308.35,
+                "ram_peak_mib": 365.89
+              },
+              {
+                "ts": 1797622192878,
+                "cpu_millicores": 493.44,
+                "throttled_pct": 100,
+                "ram_mib": 337.79,
+                "ram_anon_mib": 314.85,
+                "ram_peak_mib": 365.89
+              },
+              {
+                "ts": 1797622193879,
+                "cpu_millicores": 513.03,
+                "throttled_pct": 100,
+                "ram_mib": 317.76,
+                "ram_anon_mib": 292.84,
+                "ram_peak_mib": 365.89
+              },
+              {
+                "ts": 1797622194967,
+                "cpu_millicores": 467.62,
+                "throttled_pct": 100,
+                "ram_mib": 319.97,
+                "ram_anon_mib": 296.83,
+                "ram_peak_mib": 365.89
+              },
+              {
+                "ts": 1797622195974,
+                "cpu_millicores": 512.89,
+                "throttled_pct": 100,
+                "ram_mib": 326.28,
+                "ram_anon_mib": 303.02,
+                "ram_peak_mib": 365.89
+              },
+              {
+                "ts": 1797622197071,
+                "cpu_millicores": 490.82,
+                "throttled_pct": 100,
+                "ram_mib": 319.61,
+                "ram_anon_mib": 296.68,
+                "ram_peak_mib": 365.89
+              },
+              {
+                "ts": 1797622198083,
+                "cpu_millicores": 496.99,
+                "throttled_pct": 100,
+                "ram_mib": 331.2,
+                "ram_anon_mib": 308.87,
+                "ram_peak_mib": 365.89
+              }
+            ]
+          },
+          "pod_restarted": false
+        },
+        {
+          "concurrency": 32,
+          "load": {
+            "url": "http://192.168.64.2:3002/api/complex?width=480&height=360&quality=80&blur=2",
+            "mode": "complex",
+            "concurrency": 32,
+            "duration_sec": 10.001,
+            "total_requests": 93,
+            "success_requests": 93,
+            "error_requests": 0,
+            "timeout_requests": 0,
+            "error_rate_pct": 0,
+            "rps": 9.299,
+            "success_rps": 9.299,
+            "bytes_read": 2336997,
+            "throughput_mb_s": 0.223,
+            "latency_ms": {
+              "min": 195.454,
+              "mean": 2618.757,
+              "p50": 1621.871,
+              "p90": 6395.417,
+              "p95": 7511.413,
+              "p99": 9914.547,
+              "max": 9914.547
+            },
+            "status_codes": {
+              "200": 93
+            }
+          },
+          "resources": {
+            "sample_count": 10,
+            "cpu_millicores": {
+              "avg": 498.24,
+              "min": 472.27,
+              "max": 518.64,
+              "p95": 518.64
+            },
+            "throttled_pct": {
+              "avg": 100,
+              "max": 100
+            },
+            "ram_mib": {
+              "avg": 374,
+              "min": 321.09,
+              "max": 399.59
+            },
+            "ram_anon_mib": {
+              "avg": 347.85,
+              "max": 373.9
+            },
+            "samples": [
+              {
+                "ts": 1797622201675,
+                "cpu_millicores": 472.27,
+                "throttled_pct": 100,
+                "ram_mib": 321.09,
+                "ram_anon_mib": 295.86,
+                "ram_peak_mib": 365.89
+              },
+              {
+                "ts": 1797622202674,
+                "cpu_millicores": 511.92,
+                "throttled_pct": 100,
+                "ram_mib": 361.57,
+                "ram_anon_mib": 333.19,
+                "ram_peak_mib": 366.27
+              },
+              {
+                "ts": 1797622203676,
+                "cpu_millicores": 483.74,
+                "throttled_pct": 100,
+                "ram_mib": 382.62,
+                "ram_anon_mib": 354.35,
+                "ram_peak_mib": 382.85
+              },
+              {
+                "ts": 1797622204676,
+                "cpu_millicores": 518.64,
+                "throttled_pct": 100,
+                "ram_mib": 382.23,
+                "ram_anon_mib": 354.84,
+                "ram_peak_mib": 384.8
+              },
+              {
+                "ts": 1797622205769,
+                "cpu_millicores": 478.33,
+                "throttled_pct": 100,
+                "ram_mib": 383.57,
+                "ram_anon_mib": 358.27,
+                "ram_peak_mib": 385.18
+              },
+              {
+                "ts": 1797622206769,
+                "cpu_millicores": 503.51,
+                "throttled_pct": 100,
+                "ram_mib": 394.06,
+                "ram_anon_mib": 367.88,
+                "ram_peak_mib": 399.39
+              },
+              {
+                "ts": 1797622207770,
+                "cpu_millicores": 503,
+                "throttled_pct": 100,
+                "ram_mib": 399.59,
+                "ram_anon_mib": 373.9,
+                "ram_peak_mib": 399.59
+              },
+              {
+                "ts": 1797622208769,
+                "cpu_millicores": 500.37,
+                "throttled_pct": 100,
+                "ram_mib": 377.82,
+                "ram_anon_mib": 352.28,
+                "ram_peak_mib": 405.92
+              },
+              {
+                "ts": 1797622209773,
+                "cpu_millicores": 502.4,
+                "throttled_pct": 100,
+                "ram_mib": 397.43,
+                "ram_anon_mib": 372.19,
+                "ram_peak_mib": 405.92
+              },
+              {
+                "ts": 1797622210774,
+                "cpu_millicores": 508.19,
+                "throttled_pct": 100,
+                "ram_mib": 340.07,
+                "ram_anon_mib": 315.7,
+                "ram_peak_mib": 405.92
+              }
+            ]
+          },
+          "pod_restarted": false
+        }
+      ]
+    },
+    "full_load": {
+      "simple": {
+        "concurrency": 100,
+        "duration_sec": 15,
+        "load": {
+          "url": "http://192.168.64.2:3002/api/simple?name=benchmark",
+          "mode": "simple",
+          "concurrency": 100,
+          "duration_sec": 15.018,
+          "total_requests": 31508,
+          "success_requests": 31508,
+          "error_requests": 0,
+          "timeout_requests": 0,
+          "error_rate_pct": 0,
+          "rps": 2098.03,
+          "success_rps": 2098.03,
+          "bytes_read": 2741196,
+          "throughput_mb_s": 0.174,
+          "latency_ms": {
+            "min": 2.091,
+            "mean": 47.628,
+            "p50": 20.629,
+            "p90": 89.58,
+            "p95": 93.758,
+            "p99": 100.764,
+            "max": 1193.16
+          },
+          "status_codes": {
+            "200": 31508
+          }
+        },
+        "resources": {
+          "sample_count": 16,
+          "cpu_millicores": {
+            "avg": 496.9,
+            "min": 466.18,
+            "max": 517.08,
+            "p95": 517.08
+          },
+          "throttled_pct": {
+            "avg": 96.54,
+            "max": 100
+          },
+          "ram_mib": {
+            "avg": 141.89,
+            "min": 139.34,
+            "max": 142.94
+          },
+          "ram_anon_mib": {
+            "avg": 129.1,
+            "max": 130.08
+          },
+          "samples": [
+            {
+              "ts": 1797622043588,
+              "cpu_millicores": 482.95,
+              "throttled_pct": 86.08,
+              "ram_mib": 139.34,
+              "ram_anon_mib": 127.5,
+              "ram_peak_mib": 142.22
+            },
+            {
+              "ts": 1797622044590,
+              "cpu_millicores": 511.71,
+              "throttled_pct": 76.45,
+              "ram_mib": 140.34,
+              "ram_anon_mib": 128.23,
+              "ram_peak_mib": 142.22
+            },
+            {
+              "ts": 1797622045590,
+              "cpu_millicores": 490.87,
+              "throttled_pct": 100,
+              "ram_mib": 141.66,
+              "ram_anon_mib": 129.02,
+              "ram_peak_mib": 142.22
+            },
+            {
+              "ts": 1797622046591,
+              "cpu_millicores": 493.89,
+              "throttled_pct": 100,
+              "ram_mib": 141.31,
+              "ram_anon_mib": 128.41,
+              "ram_peak_mib": 142.22
+            },
+            {
+              "ts": 1797622047592,
+              "cpu_millicores": 517.08,
+              "throttled_pct": 88.73,
+              "ram_mib": 141.48,
+              "ram_anon_mib": 128.48,
+              "ram_peak_mib": 142.22
+            },
+            {
+              "ts": 1797622048593,
+              "cpu_millicores": 485.97,
+              "throttled_pct": 100,
+              "ram_mib": 141.49,
+              "ram_anon_mib": 128.63,
+              "ram_peak_mib": 142.22
+            },
+            {
+              "ts": 1797622049593,
+              "cpu_millicores": 499.57,
+              "throttled_pct": 100,
+              "ram_mib": 141.87,
+              "ram_anon_mib": 129.08,
+              "ram_peak_mib": 146.46
+            },
+            {
+              "ts": 1797622050595,
+              "cpu_millicores": 507.01,
+              "throttled_pct": 100,
+              "ram_mib": 141.52,
+              "ram_anon_mib": 128.82,
+              "ram_peak_mib": 146.46
+            },
+            {
+              "ts": 1797622051596,
+              "cpu_millicores": 504.27,
+              "throttled_pct": 100,
+              "ram_mib": 142.21,
+              "ram_anon_mib": 129.09,
+              "ram_peak_mib": 146.46
+            },
+            {
+              "ts": 1797622052596,
+              "cpu_millicores": 482.2,
+              "throttled_pct": 100,
+              "ram_mib": 142.64,
+              "ram_anon_mib": 129.41,
+              "ram_peak_mib": 146.46
+            },
+            {
+              "ts": 1797622053597,
+              "cpu_millicores": 506.5,
+              "throttled_pct": 100,
+              "ram_mib": 142.46,
+              "ram_anon_mib": 129.2,
+              "ram_peak_mib": 146.46
+            },
+            {
+              "ts": 1797622054599,
+              "cpu_millicores": 509.88,
+              "throttled_pct": 100,
+              "ram_mib": 142.62,
+              "ram_anon_mib": 129.93,
+              "ram_peak_mib": 146.46
+            },
+            {
+              "ts": 1797622055600,
+              "cpu_millicores": 490.79,
+              "throttled_pct": 100,
+              "ram_mib": 142.77,
+              "ram_anon_mib": 129.76,
+              "ram_peak_mib": 147.37
+            },
+            {
+              "ts": 1797622056673,
+              "cpu_millicores": 466.18,
+              "throttled_pct": 93.38,
+              "ram_mib": 142.94,
+              "ram_anon_mib": 130.08,
+              "ram_peak_mib": 147.37
+            },
+            {
+              "ts": 1797622057675,
+              "cpu_millicores": 500.87,
+              "throttled_pct": 100,
+              "ram_mib": 142.86,
+              "ram_anon_mib": 129.96,
+              "ram_peak_mib": 147.41
+            },
+            {
+              "ts": 1797622058676,
+              "cpu_millicores": 500.71,
+              "throttled_pct": 100,
+              "ram_mib": 142.73,
+              "ram_anon_mib": 129.93,
+              "ram_peak_mib": 147.41
+            }
+          ]
+        },
+        "kubectl_top": {
+          "go": {
+            "pod": "nextjs-go-d5b8fbb6c-bjgq6",
+            "cpu": "423m",
+            "memory": "132Mi"
+          },
+          "ts": {
+            "pod": "nextjs-ts-dfb6f6655-6tq4j",
+            "cpu": "11m",
+            "memory": "270Mi"
+          }
+        }
+      },
+      "medium": {
+        "concurrency": 60,
+        "duration_sec": 15,
+        "load": {
+          "url": "http://192.168.64.2:3002/api/medium",
+          "mode": "medium",
+          "concurrency": 60,
+          "duration_sec": 15.373,
+          "total_requests": 3460,
+          "success_requests": 3460,
+          "error_requests": 0,
+          "timeout_requests": 0,
+          "error_rate_pct": 0,
+          "rps": 225.073,
+          "success_rps": 225.073,
+          "bytes_read": 5293800,
+          "throughput_mb_s": 0.328,
+          "latency_ms": {
+            "min": 1.974,
+            "mean": 222.021,
+            "p50": 189.289,
+            "p90": 473.79,
+            "p95": 563.799,
+            "p99": 889.511,
+            "max": 1571.874
+          },
+          "status_codes": {
+            "200": 3460
+          }
+        },
+        "resources": {
+          "sample_count": 17,
+          "cpu_millicores": {
+            "avg": 498.79,
+            "min": 471.29,
+            "max": 519.81,
+            "p95": 519.81
+          },
+          "throttled_pct": {
+            "avg": 98.95,
+            "max": 100
+          },
+          "ram_mib": {
+            "avg": 224.69,
+            "min": 217.43,
+            "max": 228.87
+          },
+          "ram_anon_mib": {
+            "avg": 205.73,
+            "max": 209.85
+          },
+          "samples": [
+            {
+              "ts": 1797622125571,
+              "cpu_millicores": 496.37,
+              "throttled_pct": 100,
+              "ram_mib": 217.47,
+              "ram_anon_mib": 199.35,
+              "ram_peak_mib": 227.9
+            },
+            {
+              "ts": 1797622126574,
+              "cpu_millicores": 498.55,
+              "throttled_pct": 100,
+              "ram_mib": 217.43,
+              "ram_anon_mib": 199.28,
+              "ram_peak_mib": 227.9
+            },
+            {
+              "ts": 1797622127574,
+              "cpu_millicores": 496.89,
+              "throttled_pct": 100,
+              "ram_mib": 222.26,
+              "ram_anon_mib": 203.75,
+              "ram_peak_mib": 227.9
+            },
+            {
+              "ts": 1797622128574,
+              "cpu_millicores": 519.81,
+              "throttled_pct": 100,
+              "ram_mib": 224.85,
+              "ram_anon_mib": 205.07,
+              "ram_peak_mib": 228.37
+            },
+            {
+              "ts": 1797622129575,
+              "cpu_millicores": 495.42,
+              "throttled_pct": 100,
+              "ram_mib": 226.81,
+              "ram_anon_mib": 207.91,
+              "ram_peak_mib": 230.47
+            },
+            {
+              "ts": 1797622130577,
+              "cpu_millicores": 493.76,
+              "throttled_pct": 100,
+              "ram_mib": 222.48,
+              "ram_anon_mib": 203.1,
+              "ram_peak_mib": 230.47
+            },
+            {
+              "ts": 1797622131577,
+              "cpu_millicores": 502.39,
+              "throttled_pct": 100,
+              "ram_mib": 225.62,
+              "ram_anon_mib": 206.85,
+              "ram_peak_mib": 230.47
+            },
+            {
+              "ts": 1797622132579,
+              "cpu_millicores": 494.48,
+              "throttled_pct": 100,
+              "ram_mib": 228.87,
+              "ram_anon_mib": 209.85,
+              "ram_peak_mib": 230.47
+            },
+            {
+              "ts": 1797622133581,
+              "cpu_millicores": 505.8,
+              "throttled_pct": 100,
+              "ram_mib": 225.59,
+              "ram_anon_mib": 206.5,
+              "ram_peak_mib": 230.47
+            },
+            {
+              "ts": 1797622134581,
+              "cpu_millicores": 505.39,
+              "throttled_pct": 100,
+              "ram_mib": 226.57,
+              "ram_anon_mib": 206.84,
+              "ram_peak_mib": 230.47
+            },
+            {
+              "ts": 1797622135584,
+              "cpu_millicores": 490.36,
+              "throttled_pct": 100,
+              "ram_mib": 224.01,
+              "ram_anon_mib": 204.69,
+              "ram_peak_mib": 230.89
+            },
+            {
+              "ts": 1797622136641,
+              "cpu_millicores": 471.29,
+              "throttled_pct": 100,
+              "ram_mib": 225.21,
+              "ram_anon_mib": 206.77,
+              "ram_peak_mib": 230.89
+            },
+            {
+              "ts": 1797622137668,
+              "cpu_millicores": 487.93,
+              "throttled_pct": 100,
+              "ram_mib": 225.84,
+              "ram_anon_mib": 206.73,
+              "ram_peak_mib": 230.89
+            },
+            {
+              "ts": 1797622138669,
+              "cpu_millicores": 507,
+              "throttled_pct": 100,
+              "ram_mib": 228.59,
+              "ram_anon_mib": 209.56,
+              "ram_peak_mib": 230.89
+            },
+            {
+              "ts": 1797622139671,
+              "cpu_millicores": 500.45,
+              "throttled_pct": 100,
+              "ram_mib": 225.84,
+              "ram_anon_mib": 206.91,
+              "ram_peak_mib": 230.89
+            },
+            {
+              "ts": 1797622140672,
+              "cpu_millicores": 499.27,
+              "throttled_pct": 96.97,
+              "ram_mib": 226.27,
+              "ram_anon_mib": 207.01,
+              "ram_peak_mib": 230.89
+            },
+            {
+              "ts": 1797622141675,
+              "cpu_millicores": 514.33,
+              "throttled_pct": 85.12,
+              "ram_mib": 226.09,
+              "ram_anon_mib": 207.27,
+              "ram_peak_mib": 230.89
+            }
+          ]
+        },
+        "kubectl_top": {
+          "go": {
+            "pod": "nextjs-go-d5b8fbb6c-bjgq6",
+            "cpu": "425m",
+            "memory": "212Mi"
+          },
+          "ts": {
+            "pod": "nextjs-ts-dfb6f6655-6tq4j",
+            "cpu": "15m",
+            "memory": "281Mi"
+          }
+        }
+      },
+      "complex": {
+        "concurrency": 16,
+        "duration_sec": 15,
+        "load": {
+          "url": "http://192.168.64.2:3002/api/complex?width=480&height=360&quality=80&blur=2",
+          "mode": "complex",
+          "concurrency": 16,
+          "duration_sec": 15.804,
+          "total_requests": 156,
+          "success_requests": 156,
+          "error_requests": 0,
+          "timeout_requests": 0,
+          "error_rate_pct": 0,
+          "rps": 9.871,
+          "success_rps": 9.871,
+          "bytes_read": 3920124,
+          "throughput_mb_s": 0.237,
+          "latency_ms": {
+            "min": 206.141,
+            "mean": 1595.845,
+            "p50": 1499.07,
+            "p90": 2890.163,
+            "p95": 3500.135,
+            "p99": 4296.799,
+            "max": 4310.031
+          },
+          "status_codes": {
+            "200": 156
+          }
+        },
+        "resources": {
+          "sample_count": 17,
+          "cpu_millicores": {
+            "avg": 500.51,
+            "min": 470.72,
+            "max": 533.72,
+            "p95": 533.72
+          },
+          "throttled_pct": {
+            "avg": 100,
+            "max": 100
+          },
+          "ram_mib": {
+            "avg": 345.15,
+            "min": 326.99,
+            "max": 366.52
+          },
+          "ram_anon_mib": {
+            "avg": 320.4,
+            "max": 342.61
+          },
+          "samples": [
+            {
+              "ts": 1797622214381,
+              "cpu_millicores": 522.22,
+              "throttled_pct": 100,
+              "ram_mib": 333.86,
+              "ram_anon_mib": 309.51,
+              "ram_peak_mib": 405.92
+            },
+            {
+              "ts": 1797622215442,
+              "cpu_millicores": 473.67,
+              "throttled_pct": 100,
+              "ram_mib": 354.66,
+              "ram_anon_mib": 329.54,
+              "ram_peak_mib": 405.92
+            },
+            {
+              "ts": 1797622216472,
+              "cpu_millicores": 495.96,
+              "throttled_pct": 100,
+              "ram_mib": 350.33,
+              "ram_anon_mib": 326.53,
+              "ram_peak_mib": 405.92
+            },
+            {
+              "ts": 1797622217473,
+              "cpu_millicores": 499.88,
+              "throttled_pct": 100,
+              "ram_mib": 360.35,
+              "ram_anon_mib": 335.09,
+              "ram_peak_mib": 405.92
+            },
+            {
+              "ts": 1797622218476,
+              "cpu_millicores": 515,
+              "throttled_pct": 100,
+              "ram_mib": 350.87,
+              "ram_anon_mib": 326.48,
+              "ram_peak_mib": 405.92
+            },
+            {
+              "ts": 1797622219477,
+              "cpu_millicores": 493.26,
+              "throttled_pct": 100,
+              "ram_mib": 346.25,
+              "ram_anon_mib": 321.39,
+              "ram_peak_mib": 405.92
+            },
+            {
+              "ts": 1797622220477,
+              "cpu_millicores": 507.77,
+              "throttled_pct": 100,
+              "ram_mib": 357.83,
+              "ram_anon_mib": 334.07,
+              "ram_peak_mib": 405.92
+            },
+            {
+              "ts": 1797622221570,
+              "cpu_millicores": 470.72,
+              "throttled_pct": 100,
+              "ram_mib": 326.99,
+              "ram_anon_mib": 301.58,
+              "ram_peak_mib": 405.92
+            },
+            {
+              "ts": 1797622222576,
+              "cpu_millicores": 533.72,
+              "throttled_pct": 100,
+              "ram_mib": 340.61,
+              "ram_anon_mib": 314.46,
+              "ram_peak_mib": 405.92
+            },
+            {
+              "ts": 1797622223577,
+              "cpu_millicores": 499.09,
+              "throttled_pct": 100,
+              "ram_mib": 330.34,
+              "ram_anon_mib": 305.91,
+              "ram_peak_mib": 405.92
+            },
+            {
+              "ts": 1797622224645,
+              "cpu_millicores": 477.39,
+              "throttled_pct": 100,
+              "ram_mib": 345.63,
+              "ram_anon_mib": 319.86,
+              "ram_peak_mib": 405.92
+            },
+            {
+              "ts": 1797622225671,
+              "cpu_millicores": 493.8,
+              "throttled_pct": 100,
+              "ram_mib": 334.75,
+              "ram_anon_mib": 310.07,
+              "ram_peak_mib": 405.92
+            },
+            {
+              "ts": 1797622226674,
+              "cpu_millicores": 514.97,
+              "throttled_pct": 100,
+              "ram_mib": 366.52,
+              "ram_anon_mib": 342.61,
+              "ram_peak_mib": 405.92
+            },
+            {
+              "ts": 1797622227675,
+              "cpu_millicores": 493.18,
+              "throttled_pct": 100,
+              "ram_mib": 329.03,
+              "ram_anon_mib": 303.7,
+              "ram_peak_mib": 405.92
+            },
+            {
+              "ts": 1797622228675,
+              "cpu_millicores": 499.32,
+              "throttled_pct": 100,
+              "ram_mib": 342.6,
+              "ram_anon_mib": 318.07,
+              "ram_peak_mib": 405.92
+            },
+            {
+              "ts": 1797622229677,
+              "cpu_millicores": 509.35,
+              "throttled_pct": 100,
+              "ram_mib": 354.37,
+              "ram_anon_mib": 329.23,
+              "ram_peak_mib": 405.92
+            },
+            {
+              "ts": 1797622230677,
+              "cpu_millicores": 509.36,
+              "throttled_pct": 100,
+              "ram_mib": 342.49,
+              "ram_anon_mib": 318.69,
+              "ram_peak_mib": 405.92
+            }
+          ]
+        },
+        "kubectl_top": {
+          "go": {
+            "pod": "nextjs-go-d5b8fbb6c-bjgq6",
+            "cpu": "439m",
+            "memory": "269Mi"
+          },
+          "ts": {
+            "pod": "nextjs-ts-dfb6f6655-6tq4j",
+            "cpu": "19m",
+            "memory": "291Mi"
+          }
+        }
+      }
+    },
+    "summary": {
+      "simple": {
+        "slo_p95_ms": 200,
+        "peak_success_rps": 2491.79,
+        "peak_rps_concurrency": 50,
+        "max_zero_error_concurrency": 100,
+        "max_slo_concurrency": 200,
+        "breaking_concurrency": 400
+      },
+      "medium": {
+        "slo_p95_ms": 500,
+        "peak_success_rps": 489.61,
+        "peak_rps_concurrency": 1,
+        "max_zero_error_concurrency": 100,
+        "max_slo_concurrency": 30,
+        "breaking_concurrency": 200
+      },
+      "complex": {
+        "slo_p95_ms": 2500,
+        "peak_success_rps": 25.34,
+        "peak_rps_concurrency": 1,
+        "max_zero_error_concurrency": 32,
+        "max_slo_concurrency": 8,
+        "breaking_concurrency": null
+      }
+    }
+  }
+}

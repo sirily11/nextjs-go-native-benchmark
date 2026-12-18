@@ -1,0 +1,93 @@
+{
+  "ts": {
+    "runtime": "ts",
+    "go_binary_bytes": 0,
+    "api_artifact_bytes": 711469,
+    "standalone_bundle_bytes": 61499504,
+    "standalone_node_modules_bytes": 60647811,
+    "app_unpacked_bytes": 66211840,
+    "image_name": "localhost/nextjs-ts:bench",
+    "oci_image_bytes": 85301752,
+    "app_cold_start_trials": [
+      {
+        "health_ms": 492.17,
+        "first_api_ms": 568.46
+      },
+      {
+        "health_ms": 529.68,
+        "first_api_ms": 547.87
+      },
+      {
+        "health_ms": 449.46,
+        "first_api_ms": 458.95
+      }
+    ],
+    "app_cold_start_health_avg_ms": 490.44,
+    "app_cold_start_first_api_avg_ms": 525.09,
+    "k8s_pod_boot_trials": [
+      {
+        "trial": 1,
+        "pod_ready_ms": 1891.7,
+        "lb_first_response_ms": 2110.78
+      },
+      {
+        "trial": 2,
+        "pod_ready_ms": 1793.03,
+        "lb_first_response_ms": 2081.69
+      },
+      {
+        "trial": 3,
+        "pod_ready_ms": 1641.45,
+        "lb_first_response_ms": 2138.33
+      }
+    ],
+    "k8s_pod_ready_avg_ms": 1775.39,
+    "k8s_lb_first_response_avg_ms": 2110.27
+  },
+  "go": {
+    "runtime": "go",
+    "go_binary_name": "go-routes-cda1d33b0dc6f95c15fee2d2ef614546",
+    "go_binary_bytes": 8273013,
+    "api_artifact_bytes": 8274068,
+    "standalone_bundle_bytes": 69273508,
+    "standalone_node_modules_bytes": 60484729,
+    "app_unpacked_bytes": 73891840,
+    "image_name": "localhost/nextjs-go:bench",
+    "oci_image_bytes": 89732783,
+    "app_cold_start_trials": [
+      {
+        "health_ms": 513.47,
+        "first_api_ms": 517.3
+      },
+      {
+        "health_ms": 410.06,
+        "first_api_ms": 412.22
+      },
+      {
+        "health_ms": 275.32,
+        "first_api_ms": 331.74
+      }
+    ],
+    "app_cold_start_health_avg_ms": 399.62,
+    "app_cold_start_first_api_avg_ms": 420.42,
+    "k8s_pod_boot_trials": [
+      {
+        "trial": 1,
+        "pod_ready_ms": 1444.38,
+        "lb_first_response_ms": 2113.09
+      },
+      {
+        "trial": 2,
+        "pod_ready_ms": 2296.52,
+        "lb_first_response_ms": 2354.46
+      },
+      {
+        "trial": 3,
+        "pod_ready_ms": 1877.09,
+        "lb_first_response_ms": 2117.14
+      }
+    ],
+    "k8s_pod_ready_avg_ms": 1872.66,
+    "k8s_lb_first_response_avg_ms": 2194.9
+  }
+}
