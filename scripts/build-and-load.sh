@@ -6,21 +6,42 @@ CLUSTER_NAME="${CLUSTER_NAME:-nextjs-bench}"
 BUILDER_CPUS="${BUILDER_CPUS:-4}"
 BUILDER_MEM="${BUILDER_MEM:-4G}"
 
+echo "==> Ensuring Switchyard Go server binary is built..."
+"${ROOT_DIR}/scripts/build-switchyard.sh"
+
 echo "==> Building Go HTTP load generator..."
 (cd "${ROOT_DIR}/scripts/loadgen" && go build -o loadgen .)
 
-echo "==> Building localhost/nextjs-ts:bench container image with Apple container..."
-container build -c "${BUILDER_CPUS}" -m "${BUILDER_MEM}" -t localhost/nextjs-ts:bench "${ROOT_DIR}/apps/nextjs-ts"
+echo "==> Building 4 container images (2x2 matrix: [TS/Go routes] x [Node/Go server])..."
+echo "  -> localhost/nextjs-ts-node:bench (TS routes + Node/TS server)"
+container build -c "${BUILDER_CPUS}" -m "${BUILDER_MEM}" --target runner-node \
+  -t localhost/nextjs-ts-node:bench "${ROOT_DIR}/apps/nextjs-ts"
 
-echo "==> Building localhost/nextjs-go:bench container image with Apple container..."
-container build -c "${BUILDER_CPUS}" -m "${BUILDER_MEM}" -t localhost/nextjs-go:bench "${ROOT_DIR}/apps/nextjs-go"
+echo "  -> localhost/nextjs-ts-goserver:bench (TS routes + Switchyard Go server)"
+container build -c "${BUILDER_CPUS}" -m "${BUILDER_MEM}" --target runner-goserver \
+  -t localhost/nextjs-ts-goserver:bench "${ROOT_DIR}/apps/nextjs-ts"
+
+echo "  -> localhost/nextjs-go-node:bench (Go routes + Node/TS server)"
+container build -c "${BUILDER_CPUS}" -m "${BUILDER_MEM}" --target runner-node \
+  -t localhost/nextjs-go-node:bench "${ROOT_DIR}/apps/nextjs-go"
+
+echo "  -> localhost/nextjs-go-goserver:bench (Go routes + Switchyard Go server)"
+container build -c "${BUILDER_CPUS}" -m "${BUILDER_MEM}" --target runner-goserver \
+  -t localhost/nextjs-go-goserver:bench "${ROOT_DIR}/apps/nextjs-go"
 
 echo "==> Loading images into kiac cluster '${CLUSTER_NAME}' node(s)..."
 NODES=$(kubectl --context "kiac-${CLUSTER_NAME}" get nodes -o jsonpath='{.items[*].metadata.name}')
 TMP_DIR=$(mktemp -d)
 trap 'rm -rf "${TMP_DIR}"' EXIT
 
-for IMG in localhost/nextjs-ts:bench localhost/nextjs-go:bench; do
+IMAGES=(
+  localhost/nextjs-ts-node:bench
+  localhost/nextjs-ts-goserver:bench
+  localhost/nextjs-go-node:bench
+  localhost/nextjs-go-goserver:bench
+)
+
+for IMG in "${IMAGES[@]}"; do
   SAFE_NAME=$(echo "${IMG}" | tr '/:' '__')
   TAR_PATH="${TMP_DIR}/${SAFE_NAME}.tar"
   echo "  -> Saving ${IMG}..."
@@ -50,4 +71,4 @@ done
 
 echo "==> Verified loaded images in kiac node:"
 FIRST_NODE=$(echo "${NODES}" | awk '{print $1}')
-container exec "${FIRST_NODE}" crictl images | grep -E "IMAGE|nextjs-(ts|go)" || true
+container exec "${FIRST_NODE}" crictl images | grep -E "IMAGE|nextjs-(ts|go)-(node|goserver)" || true

@@ -14,13 +14,52 @@ const KUBE_CONTEXT = `kiac-${CLUSTER_NAME}`;
 const NAMESPACE = process.env.NAMESPACE || 'nextjs-bench';
 const POD_CPU_LIMIT = process.env.POD_CPU_LIMIT || '500m';
 const POD_MEM_LIMIT = process.env.POD_MEM_LIMIT || '512Mi';
-const RUN_LABEL = process.env.RUN_LABEL || `cpu${POD_CPU_LIMIT}-mem${POD_MEM_LIMIT}`;
+const RUN_LABEL = process.env.RUN_LABEL || `matrix-cpu${POD_CPU_LIMIT}-mem${POD_MEM_LIMIT}`;
 const BOOT_TRIALS = Number(process.env.BOOT_TRIALS || 3);
 const IDLE_DURATION_SEC = Number(process.env.IDLE_DURATION_SEC || 12);
 const SWEEP_DURATION_SEC = Number(process.env.SWEEP_DURATION_SEC || 6);
 const COMPLEX_SWEEP_DURATION_SEC = Number(process.env.COMPLEX_SWEEP_DURATION_SEC || 8);
 const FULL_LOAD_DURATION_SEC = Number(process.env.FULL_LOAD_DURATION_SEC || 15);
 const LOADGEN_BIN = path.join(ROOT_DIR, 'scripts', 'loadgen', 'loadgen');
+
+const VARIANTS = [
+  {
+    key: 'ts_node',
+    appLabel: 'nextjs-ts-node',
+    image: 'localhost/nextjs-ts-node:bench',
+    routeRuntime: 'ts',
+    serverType: 'node',
+    shortLabel: 'TS + TS Server',
+    label: 'TS Routes + TS Server (Node)',
+  },
+  {
+    key: 'ts_go',
+    appLabel: 'nextjs-ts-goserver',
+    image: 'localhost/nextjs-ts-goserver:bench',
+    routeRuntime: 'ts',
+    serverType: 'goserver',
+    shortLabel: 'TS + Go Server',
+    label: 'TS Routes + Go Server (Switchyard)',
+  },
+  {
+    key: 'go_node',
+    appLabel: 'nextjs-go-node',
+    image: 'localhost/nextjs-go-node:bench',
+    routeRuntime: 'go',
+    serverType: 'node',
+    shortLabel: 'Go + TS Server',
+    label: 'Go Routes + TS Server (Node)',
+  },
+  {
+    key: 'go_go',
+    appLabel: 'nextjs-go-goserver',
+    image: 'localhost/nextjs-go-goserver:bench',
+    routeRuntime: 'go',
+    serverType: 'goserver',
+    shortLabel: 'Go + Go Server',
+    label: 'Go Routes + Go Server (Switchyard)',
+  },
+];
 
 const TIERS = {
   simple: {
@@ -139,15 +178,16 @@ async function waitForDeploymentAndLB(appLabel) {
   }
   if (!ip) throw new Error(`Timed out waiting for LoadBalancer IP on svc/${appLabel}`);
 
-  const svcPort = kubectl([
-    '-n',
-    NAMESPACE,
-    'get',
-    'svc',
-    appLabel,
-    '-o',
-    'jsonpath={.spec.ports[0].port}',
-  ]).trim() || '3000';
+  const svcPort =
+    kubectl([
+      '-n',
+      NAMESPACE,
+      'get',
+      'svc',
+      appLabel,
+      '-o',
+      'jsonpath={.spec.ports[0].port}',
+    ]).trim() || '3000';
 
   const baseUrl = `http://${ip}:${svcPort}`;
   for (let i = 0; i < 60; i++) {
@@ -166,16 +206,30 @@ async function waitForDeploymentAndLB(appLabel) {
 }
 
 function deployApps() {
-  log(`Deploying nextjs-ts and nextjs-go to kiac cluster '${CLUSTER_NAME}' (CPU=${POD_CPU_LIMIT}, RAM=${POD_MEM_LIMIT})...`);
+  log(
+    `Deploying 4 benchmark variants to kiac cluster '${CLUSTER_NAME}' (CPU=${POD_CPU_LIMIT}, RAM=${POD_MEM_LIMIT})...`,
+  );
   const nsYaml = fs.readFileSync(path.join(ROOT_DIR, 'k8s', 'namespace.yaml'), 'utf8');
   kubectlApplyYaml(nsYaml);
 
-  for (const name of ['nextjs-ts', 'nextjs-go']) {
-    let yaml = fs.readFileSync(path.join(ROOT_DIR, 'k8s', `${name}.yaml`), 'utf8');
+  // Clean up legacy 2-variant deployments/services if present
+  for (const legacy of ['nextjs-ts', 'nextjs-go']) {
+    try {
+      kubectl(['-n', NAMESPACE, 'delete', 'deployment', legacy, '--ignore-not-found']);
+      kubectl(['-n', NAMESPACE, 'delete', 'service', legacy, '--ignore-not-found']);
+    } catch {
+      // ignore
+    }
+  }
+
+  for (const v of VARIANTS) {
+    let yaml = fs.readFileSync(path.join(ROOT_DIR, 'k8s', `${v.appLabel}.yaml`), 'utf8');
     yaml = yaml
       .replaceAll('__POD_CPU_LIMIT__', POD_CPU_LIMIT)
       .replaceAll('__POD_MEM_LIMIT__', POD_MEM_LIMIT);
     kubectlApplyYaml(yaml);
+    // Force fresh pod rollout so newly loaded :bench images are always picked up
+    kubectl(['-n', NAMESPACE, 'rollout', 'restart', `deployment/${v.appLabel}`]);
   }
 }
 
@@ -190,8 +244,11 @@ function getContainerImageSizes() {
     const variants = Array.isArray(item?.variants) ? item.variants : [];
     const arm64 = variants.find((v) => v?.platform?.architecture === 'arm64') || variants[0];
     const sizeBytes = arm64?.size || 0;
-    if (name.includes('localhost/nextjs-ts:bench')) sizes.ts = { image_name: name, oci_image_bytes: sizeBytes };
-    if (name.includes('localhost/nextjs-go:bench')) sizes.go = { image_name: name, oci_image_bytes: sizeBytes };
+    for (const v of VARIANTS) {
+      if (name.includes(v.image)) {
+        sizes[v.key] = { image_name: name, oci_image_bytes: sizeBytes };
+      }
+    }
   }
   return sizes;
 }
@@ -210,8 +267,8 @@ function getPodBuildAndDiskMetrics(appLabel) {
 
 /**
  * Measure cold-start time inside the constrained pod container (exact ms precision)
- * by launching a fresh `node server.js` on port 3999 and polling until first 200 OK
- * on /api/health and /api/simple.
+ * by launching a fresh `node server.js` on a temporary port and polling until first 200 OK
+ * on /api/health and /api/simple. Inherits container env (including __NEXT_EXPERIMENTAL_SWITCHYARD=1).
  */
 function measureAppColdStart(appLabel, trials) {
   const pod = getPodName(appLabel);
@@ -221,7 +278,7 @@ async function trial(port) {
   const t0 = performance.now();
   const p = spawn('node', ['server.js'], {
     cwd: '/app',
-    env: { ...process.env, PORT: String(port), HOSTNAME: '127.0.0.1' },
+    env: { ...process.env, PORT: String(port), HOSTNAME: '127.0.0.1', DEBUG: '' },
     stdio: 'ignore',
   });
   let healthMs = null;
@@ -244,8 +301,12 @@ async function trial(port) {
       simpleMs = performance.now() - t0;
     }
   } finally {
+    const exited = new Promise(resolve => {
+      const t = setTimeout(resolve, 2000);
+      p.once('exit', () => { clearTimeout(t); resolve(); });
+    });
     p.kill('SIGTERM');
-    await new Promise(r => setTimeout(r, 250));
+    await exited;
   }
   return { health_ms: Number((healthMs || 0).toFixed(2)), first_api_ms: Number((simpleMs || 0).toFixed(2)) };
 }
@@ -272,7 +333,6 @@ async function measureK8sPodColdStart(appLabel, baseUrl, trials) {
     const t0 = performance.now();
     kubectl(['-n', NAMESPACE, 'delete', 'pod', oldPod, '--wait=false']);
 
-    // Wait for old pod to terminate and a new pod to exist
     let newPod = '';
     for (let w = 0; w < 200; w++) {
       const names = kubectl([
@@ -296,13 +356,11 @@ async function measureK8sPodColdStart(appLabel, baseUrl, trials) {
       await sleep(50);
     }
 
-    // Wait for new pod to become Ready
     if (newPod) {
       kubectl(['-n', NAMESPACE, 'wait', `pod/${newPod}`, '--for=condition=Ready', '--timeout=120s']);
     }
     const readyMs = performance.now() - t0;
 
-    // Verify first HTTP 200 through LoadBalancer
     let lbMs = readyMs;
     for (let w = 0; w < 100; w++) {
       try {
@@ -329,10 +387,6 @@ async function measureK8sPodColdStart(appLabel, baseUrl, trials) {
   return results;
 }
 
-/**
- * Start a lightweight cgroup v2 sampler inside the pod that prints 1 JSON line per second.
- * Returns a controller object with `.stop()` that resolves to parsed samples & summary.
- */
 function startCgroupSampler(appLabel) {
   const pod = getPodName(appLabel);
   const samplerScript = `
@@ -487,8 +541,11 @@ function getKubectlTopSnapshot() {
       const parts = line.trim().split(/\s+/);
       if (parts.length >= 3) {
         const [pod, cpu, mem] = parts;
-        if (pod.startsWith('nextjs-ts')) res.ts = { pod, cpu, memory: mem };
-        if (pod.startsWith('nextjs-go')) res.go = { pod, cpu, memory: mem };
+        for (const v of VARIANTS) {
+          if (pod.startsWith(`${v.appLabel}-`)) {
+            res[v.key] = { pod, cpu, memory: mem };
+          }
+        }
       }
     }
     return res;
@@ -533,7 +590,7 @@ async function runLoadgen({ url, mode, concurrency, durationSec, warmupSec = 1, 
 }
 
 async function verifyEndpoints(urls) {
-  log('Verifying API functional parity between Go and TS pods...');
+  log('Verifying API functional parity and Switchyard activation across all 4 variants...');
   const mediumPayload = {
     seed: 99,
     items: [
@@ -544,29 +601,51 @@ async function verifyEndpoints(urls) {
   };
 
   const checksums = {};
-  for (const rt of ['ts', 'go']) {
-    const simpleRes = await (await fetch(`${urls[rt]}/api/simple?name=verify`)).json();
-    if (simpleRes.runtime !== rt || simpleRes.status !== 'ok') {
-      throw new Error(`Simple API verification failed for ${rt}: ${JSON.stringify(simpleRes)}`);
+  for (const v of VARIANTS) {
+    const simpleRes = await (await fetch(`${urls[v.key]}/api/simple?name=verify`)).json();
+    if (simpleRes.runtime !== v.routeRuntime || simpleRes.status !== 'ok') {
+      throw new Error(`Simple API verification failed for ${v.key}: ${JSON.stringify(simpleRes)}`);
     }
 
     const medRes = await (
-      await fetch(`${urls[rt]}/api/medium`, {
+      await fetch(`${urls[v.key]}/api/medium`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify(mediumPayload),
       })
     ).json();
-    if (medRes.runtime !== rt || medRes.itemCount !== 3) {
-      throw new Error(`Medium API verification failed for ${rt}: ${JSON.stringify(medRes)}`);
+    if (medRes.runtime !== v.routeRuntime || medRes.itemCount !== 3) {
+      throw new Error(`Medium API verification failed for ${v.key}: ${JSON.stringify(medRes)}`);
     }
-    checksums[rt] = medRes.checksum;
+    checksums[v.key] = medRes.checksum;
+
+    if (v.serverType === 'goserver') {
+      const pod = getPodName(v.appLabel);
+      const podLogs = kubectl(['-n', NAMESPACE, 'logs', pod]);
+      if (!podLogs.includes('next:switchyard route table:')) {
+        throw new Error(`Switchyard did not initialize in ${v.appLabel}! Logs:\n${podLogs}`);
+      }
+      if (v.routeRuntime === 'go' && !podLogs.includes('4 route.go routes')) {
+        throw new Error(
+          `Switchyard did not register 4 direct route.go routes in ${v.appLabel}! Logs:\n${podLogs}`,
+        );
+      }
+      if (v.routeRuntime === 'go' && !podLogs.includes('route.go worker worker:')) {
+        throw new Error(
+          `Switchyard did not receive route.go worker announcement in ${v.appLabel}! Logs:\n${podLogs}`,
+        );
+      }
+      log(`  Switchyard verified in ${v.appLabel} (${v.routeRuntime === 'go' ? 'direct route.go routing active' : 'proxying TS routes to Node'})`);
+    }
   }
 
-  if (checksums.ts !== checksums.go) {
-    throw new Error(`Medium API checksum mismatch: ts=${checksums.ts} go=${checksums.go}`);
+  const ref = checksums[VARIANTS[0].key];
+  for (const v of VARIANTS) {
+    if (checksums[v.key] !== ref) {
+      throw new Error(`Medium API checksum mismatch for ${v.key}: ${checksums[v.key]} !== ${ref}`);
+    }
   }
-  log(`Parity verified! Medium SHA-256 checksum matches identically: ${checksums.go.slice(0, 16)}...`);
+  log(`Parity verified across all 4 variants! Medium SHA-256 checksum: ${ref.slice(0, 16)}...`);
 }
 
 function avgField(arr, key) {
@@ -579,22 +658,21 @@ async function main() {
     throw new Error(`Load generator binary not found at ${LOADGEN_BIN}. Run build first.`);
   }
 
-  // Create timestamped run folder
   const now = new Date();
   const pad = (n) => String(n).padStart(2, '0');
   const stamp = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
   const runId = `${stamp}_${RUN_LABEL}`;
   const runDir = path.join(ROOT_DIR, 'benchmark', 'runs', runId);
   fs.mkdirSync(path.join(runDir, 'charts'), { recursive: true });
-  log(`Starting benchmark run: ${runId}`);
+  log(`Starting 2x2 matrix benchmark run: ${runId}`);
   log(`Output directory: ${runDir}`);
 
-  // 1. Deploy apps with strict K8s resource limits
+  // 1. Deploy all 4 variants with strict K8s resource limits
   deployApps();
-  const urls = {
-    ts: await waitForDeploymentAndLB('nextjs-ts'),
-    go: await waitForDeploymentAndLB('nextjs-go'),
-  };
+  const urls = {};
+  for (const v of VARIANTS) {
+    urls[v.key] = await waitForDeploymentAndLB(v.appLabel);
+  }
   await verifyEndpoints(urls);
 
   // 2. Collect metadata
@@ -606,12 +684,14 @@ async function main() {
   );
 
   const metadata = {
+    schema_version: 2,
     run_id: runId,
     label: RUN_LABEL,
     timestamp_iso: now.toISOString(),
     cluster_name: CLUSTER_NAME,
     kube_context: KUBE_CONTEXT,
     namespace: NAMESPACE,
+    variants: VARIANTS,
     pod_limits: {
       cpu: POD_CPU_LIMIT,
       memory: POD_MEM_LIMIT,
@@ -644,89 +724,84 @@ async function main() {
   // 3. Collect Binary Sizes, Image Sizes, and Boot Times
   log('Collecting binary sizes and container image sizes...');
   const imageSizes = getContainerImageSizes();
-  const buildDisk = {
-    ts: getPodBuildAndDiskMetrics('nextjs-ts'),
-    go: getPodBuildAndDiskMetrics('nextjs-go'),
-  };
+  const buildDisk = {};
+  for (const v of VARIANTS) {
+    buildDisk[v.key] = getPodBuildAndDiskMetrics(v.appLabel);
+  }
 
   log(`Measuring cold boot times (${BOOT_TRIALS} trials each)...`);
-  const appBoot = {
-    ts: measureAppColdStart('nextjs-ts', BOOT_TRIALS),
-    go: measureAppColdStart('nextjs-go', BOOT_TRIALS),
-  };
-  const podBoot = {
-    ts: await measureK8sPodColdStart('nextjs-ts', urls.ts, BOOT_TRIALS),
-    go: await measureK8sPodColdStart('nextjs-go', urls.go, BOOT_TRIALS),
-  };
+  const appBoot = {};
+  const podBoot = {};
+  for (const v of VARIANTS) {
+    log(`  Measuring app process cold-start for ${v.appLabel}...`);
+    appBoot[v.key] = measureAppColdStart(v.appLabel, BOOT_TRIALS);
+  }
+  for (const v of VARIANTS) {
+    log(`  Measuring K8s pod recreate cold-start for ${v.appLabel}...`);
+    podBoot[v.key] = await measureK8sPodColdStart(v.appLabel, urls[v.key], BOOT_TRIALS);
+  }
 
-  const sizesAndBoot = {
-    ts: {
-      ...buildDisk.ts,
-      ...imageSizes.ts,
-      app_cold_start_trials: appBoot.ts,
-      app_cold_start_health_avg_ms: avgField(appBoot.ts, 'health_ms'),
-      app_cold_start_first_api_avg_ms: avgField(appBoot.ts, 'first_api_ms'),
-      k8s_pod_boot_trials: podBoot.ts,
-      k8s_pod_ready_avg_ms: avgField(podBoot.ts, 'pod_ready_ms'),
-      k8s_lb_first_response_avg_ms: avgField(podBoot.ts, 'lb_first_response_ms'),
-    },
-    go: {
-      ...buildDisk.go,
-      ...imageSizes.go,
-      app_cold_start_trials: appBoot.go,
-      app_cold_start_health_avg_ms: avgField(appBoot.go, 'health_ms'),
-      app_cold_start_first_api_avg_ms: avgField(appBoot.go, 'first_api_ms'),
-      k8s_pod_boot_trials: podBoot.go,
-      k8s_pod_ready_avg_ms: avgField(podBoot.go, 'pod_ready_ms'),
-      k8s_lb_first_response_avg_ms: avgField(podBoot.go, 'lb_first_response_ms'),
-    },
-  };
+  const sizesAndBoot = {};
+  for (const v of VARIANTS) {
+    sizesAndBoot[v.key] = {
+      ...buildDisk[v.key],
+      ...imageSizes[v.key],
+      app_cold_start_trials: appBoot[v.key],
+      app_cold_start_health_avg_ms: avgField(appBoot[v.key], 'health_ms'),
+      app_cold_start_first_api_avg_ms: avgField(appBoot[v.key], 'first_api_ms'),
+      k8s_pod_boot_trials: podBoot[v.key],
+      k8s_pod_ready_avg_ms: avgField(podBoot[v.key], 'pod_ready_ms'),
+      k8s_lb_first_response_avg_ms: avgField(podBoot[v.key], 'lb_first_response_ms'),
+    };
+    log(
+      `  [${v.key}] img=${(sizesAndBoot[v.key].oci_image_bytes / 1e6).toFixed(1)}MB | swBin=${(sizesAndBoot[v.key].switchyard_binary_bytes / 1e6).toFixed(2)}MB | goRouteBin=${(sizesAndBoot[v.key].go_binary_bytes / 1e6).toFixed(2)}MB | boot=${sizesAndBoot[v.key].app_cold_start_first_api_avg_ms}ms | k8sReady=${sizesAndBoot[v.key].k8s_pod_ready_avg_ms}ms`,
+    );
+  }
   fs.writeFileSync(path.join(runDir, 'sizes_and_boot.json'), JSON.stringify(sizesAndBoot, null, 2));
-  log(
-    `Sizes & Boot -> TS img=${(sizesAndBoot.ts.oci_image_bytes / 1e6).toFixed(1)}MB, boot=${sizesAndBoot.ts.app_cold_start_first_api_avg_ms}ms | Go img=${(sizesAndBoot.go.oci_image_bytes / 1e6).toFixed(1)}MB, goBin=${(sizesAndBoot.go.go_binary_bytes / 1e6).toFixed(2)}MB, boot=${sizesAndBoot.go.app_cold_start_first_api_avg_ms}ms`,
-  );
 
   // 4. Measure Idle CPU & RAM (after fresh pods settle)
   log(`Settling pods for 6s before measuring idle CPU & RAM (${IDLE_DURATION_SEC}s)...`);
-  // Hit one warmup request per runtime so runtime/Go sidecar is initialized in realistic idle state
-  await fetch(`${urls.ts}/api/simple?name=idle-init`);
-  await fetch(`${urls.go}/api/simple?name=idle-init`);
+  for (const v of VARIANTS) {
+    await fetch(`${urls[v.key]}/api/simple?name=idle-init`);
+  }
   await sleep(6000);
 
   log('Sampling idle CPU & RAM via container cgroups...');
-  const tsIdleSampler = startCgroupSampler('nextjs-ts');
-  const goIdleSampler = startCgroupSampler('nextjs-go');
+  const idleSamplers = {};
+  for (const v of VARIANTS) {
+    idleSamplers[v.key] = startCgroupSampler(v.appLabel);
+  }
   await sleep((IDLE_DURATION_SEC + 1) * 1000);
-  const idleMetrics = {
-    duration_sec: IDLE_DURATION_SEC,
-    ts: await tsIdleSampler.stop(),
-    go: await goIdleSampler.stop(),
-    kubectl_top: getKubectlTopSnapshot(),
-  };
+  const idleMetrics = { duration_sec: IDLE_DURATION_SEC };
+  for (const v of VARIANTS) {
+    idleMetrics[v.key] = await idleSamplers[v.key].stop();
+    log(
+      `  Idle [${v.key}] -> ${idleMetrics[v.key].cpu_millicores.avg}mCPU / ${idleMetrics[v.key].ram_mib.avg}MiB`,
+    );
+  }
+  idleMetrics.kubectl_top = getKubectlTopSnapshot();
   fs.writeFileSync(path.join(runDir, 'idle_metrics.json'), JSON.stringify(idleMetrics, null, 2));
-  log(
-    `Idle -> TS: ${idleMetrics.ts.cpu_millicores.avg}mCPU / ${idleMetrics.ts.ram_mib.avg}MiB | Go: ${idleMetrics.go.cpu_millicores.avg}mCPU / ${idleMetrics.go.ram_mib.avg}MiB`,
-  );
 
-  // 5. Concurrency Sweep + Sustained Full-Load Benchmark (one runtime at a time!)
-  const loadResults = {
-    ts: { sweep: {}, full_load: {}, summary: {} },
-    go: { sweep: {}, full_load: {}, summary: {} },
-  };
+  // 5. Concurrency Sweep + Sustained Full-Load Benchmark (one variant at a time!)
+  const loadResults = {};
+  for (const v of VARIANTS) {
+    loadResults[v.key] = { sweep: {}, full_load: {}, summary: {} };
+  }
 
-  for (const rt of ['ts', 'go']) {
-    const appLabel = `nextjs-${rt}`;
-    const baseUrl = urls[rt];
-    log(`\n================ BENCHMARKING ${appLabel.toUpperCase()} ================`);
+  for (const v of VARIANTS) {
+    const baseUrl = urls[v.key];
+    log(`\n================ BENCHMARKING ${v.label.toUpperCase()} (${v.appLabel}) ================`);
 
     for (const [tierName, tier] of Object.entries(TIERS)) {
-      log(`--- [${rt.toUpperCase()}] Concurrency sweep: ${tierName} (${tier.concurrencies.join(', ')}) ---`);
+      log(
+        `--- [${v.key}] Concurrency sweep: ${tierName} (${tier.concurrencies.join(', ')}) ---`,
+      );
       const sweepEntries = [];
       const targetUrl = `${baseUrl}${tier.path}`;
 
       for (const c of tier.concurrencies) {
-        const restartsBefore = getPodRestarts(appLabel);
-        const sampler = startCgroupSampler(appLabel);
+        const restartsBefore = getPodRestarts(v.appLabel);
+        const sampler = startCgroupSampler(v.appLabel);
         const lg = await runLoadgen({
           url: targetUrl,
           mode: tierName,
@@ -736,7 +811,7 @@ async function main() {
           timeoutSec: tier.timeoutSec,
         });
         const resources = await sampler.stop();
-        const restartsAfter = getPodRestarts(appLabel);
+        const restartsAfter = getPodRestarts(v.appLabel);
         const podRestarted = restartsAfter > restartsBefore;
 
         sweepEntries.push({
@@ -747,25 +822,24 @@ async function main() {
         });
 
         log(
-          `  [${rt}/${tierName}] C=${String(c).padStart(3)} | RPS=${lg.success_rps.toFixed(1).padStart(7)} | p50=${lg.latency_ms.p50.toFixed(1)}ms p95=${lg.latency_ms.p95.toFixed(1)}ms p99=${lg.latency_ms.p99.toFixed(1)}ms | err=${lg.error_rate_pct.toFixed(1)}% | CPU=${resources.cpu_millicores.avg.toFixed(0)}m (thr ${resources.throttled_pct.avg.toFixed(0)}%) RAM=${resources.ram_mib.max.toFixed(1)}MiB`,
+          `  [${v.key}/${tierName}] C=${String(c).padStart(3)} | RPS=${lg.success_rps.toFixed(1).padStart(7)} | p50=${lg.latency_ms.p50.toFixed(1)}ms p95=${lg.latency_ms.p95.toFixed(1)}ms p99=${lg.latency_ms.p99.toFixed(1)}ms | err=${lg.error_rate_pct.toFixed(1)}% | CPU=${resources.cpu_millicores.avg.toFixed(0)}m (thr ${resources.throttled_pct.avg.toFixed(0)}%) RAM=${resources.ram_mib.max.toFixed(1)}MiB`,
         );
 
         await sleep(1500);
 
         if (podRestarted) {
-          log(`  WARNING: ${appLabel} restarted during C=${c}! Waiting for recovery...`);
-          await waitForDeploymentAndLB(appLabel);
+          log(`  WARNING: ${v.appLabel} restarted during C=${c}! Waiting for recovery...`);
+          await waitForDeploymentAndLB(v.appLabel);
           break;
         }
         if (lg.error_rate_pct >= 50) {
-          log(`  Stopping ${tierName} sweep for ${rt} early (error rate >= 50%).`);
+          log(`  Stopping ${tierName} sweep for ${v.key} early (error rate >= 50%).`);
           break;
         }
       }
 
-      loadResults[rt].sweep[tierName] = sweepEntries;
+      loadResults[v.key].sweep[tierName] = sweepEntries;
 
-      // Compute concurrency limit & peak RPS summary for this tier
       let peakRps = 0;
       let peakRpsConcurrency = 0;
       let maxZeroErrC = 0;
@@ -792,7 +866,7 @@ async function main() {
         }
       }
 
-      loadResults[rt].summary[tierName] = {
+      loadResults[v.key].summary[tierName] = {
         slo_p95_ms: tier.sloP95Ms,
         peak_success_rps: Number(peakRps.toFixed(2)),
         peak_rps_concurrency: peakRpsConcurrency,
@@ -801,11 +875,11 @@ async function main() {
         breaking_concurrency: breakingC,
       };
 
-      // Sustained full-load test for CPU/RAM measurement under heavy load
+      // Sustained full-load test
       log(
-        `--- [${rt.toUpperCase()}] Sustained full load: ${tierName} (C=${tier.fullLoadConcurrency}, ${FULL_LOAD_DURATION_SEC}s) ---`,
+        `--- [${v.key}] Sustained full load: ${tierName} (C=${tier.fullLoadConcurrency}, ${FULL_LOAD_DURATION_SEC}s) ---`,
       );
-      const flSampler = startCgroupSampler(appLabel);
+      const flSampler = startCgroupSampler(v.appLabel);
       const flLoad = await runLoadgen({
         url: targetUrl,
         mode: tierName,
@@ -815,7 +889,7 @@ async function main() {
         timeoutSec: tier.timeoutSec,
       });
       const flResources = await flSampler.stop();
-      loadResults[rt].full_load[tierName] = {
+      loadResults[v.key].full_load[tierName] = {
         concurrency: tier.fullLoadConcurrency,
         duration_sec: FULL_LOAD_DURATION_SEC,
         load: flLoad,
@@ -823,10 +897,11 @@ async function main() {
         kubectl_top: getKubectlTopSnapshot(),
       };
       log(
-        `  [${rt}/${tierName} FULL LOAD] RPS=${flLoad.success_rps.toFixed(1)} | p50=${flLoad.latency_ms.p50.toFixed(1)}ms p95=${flLoad.latency_ms.p95.toFixed(1)}ms | CPU avg=${flResources.cpu_millicores.avg.toFixed(0)}m max=${flResources.cpu_millicores.max.toFixed(0)}m (thr ${flResources.throttled_pct.avg.toFixed(0)}%) | RAM avg=${flResources.ram_mib.avg.toFixed(1)}MiB max=${flResources.ram_mib.max.toFixed(1)}MiB`,
+        `  [${v.key}/${tierName} FULL LOAD] RPS=${flLoad.success_rps.toFixed(1)} | p50=${flLoad.latency_ms.p50.toFixed(1)}ms p95=${flLoad.latency_ms.p95.toFixed(1)}ms | CPU avg=${flResources.cpu_millicores.avg.toFixed(0)}m max=${flResources.cpu_millicores.max.toFixed(0)}m (thr ${flResources.throttled_pct.avg.toFixed(0)}%) | RAM avg=${flResources.ram_mib.avg.toFixed(1)}MiB max=${flResources.ram_mib.max.toFixed(1)}MiB`,
       );
       await sleep(3000);
     }
+    fs.writeFileSync(path.join(runDir, 'load_results.json'), JSON.stringify(loadResults, null, 2));
   }
 
   fs.writeFileSync(path.join(runDir, 'load_results.json'), JSON.stringify(loadResults, null, 2));

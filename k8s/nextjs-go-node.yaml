@@ -1,23 +1,23 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: nextjs-ts
+  name: nextjs-go-node
   namespace: nextjs-bench
   labels:
-    app: nextjs-ts
+    app: nextjs-go-node
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: nextjs-ts
+      app: nextjs-go-node
   template:
     metadata:
       labels:
-        app: nextjs-ts
+        app: nextjs-go-node
     spec:
       containers:
         - name: app
-          image: localhost/nextjs-ts:bench
+          image: localhost/nextjs-go-node:bench
           imagePullPolicy: Never
           ports:
             - containerPort: 3000
@@ -44,13 +44,13 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: nextjs-ts
+  name: nextjs-go-node
   namespace: nextjs-bench
 spec:
   type: LoadBalancer
   selector:
-    app: nextjs-ts
+    app: nextjs-go-node
   ports:
     - name: http
-      port: 3001
+      port: 3003
       targetPort: 3000

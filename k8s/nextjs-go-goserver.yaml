@@ -1,23 +1,23 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: nextjs-go
+  name: nextjs-go-goserver
   namespace: nextjs-bench
   labels:
-    app: nextjs-go
+    app: nextjs-go-goserver
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: nextjs-go
+      app: nextjs-go-goserver
   template:
     metadata:
       labels:
-        app: nextjs-go
+        app: nextjs-go-goserver
     spec:
       containers:
         - name: app
-          image: localhost/nextjs-go:bench
+          image: localhost/nextjs-go-goserver:bench
           imagePullPolicy: Never
           ports:
             - containerPort: 3000
@@ -26,6 +26,10 @@ spec:
               value: "3000"
             - name: HOSTNAME
               value: "0.0.0.0"
+            - name: __NEXT_EXPERIMENTAL_SWITCHYARD
+              value: "1"
+            - name: DEBUG
+              value: "next:switchyard"
           resources:
             requests:
               cpu: "__POD_CPU_LIMIT__"
@@ -44,13 +48,13 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: nextjs-go
+  name: nextjs-go-goserver
   namespace: nextjs-bench
 spec:
   type: LoadBalancer
   selector:
-    app: nextjs-go
+    app: nextjs-go-goserver
   ports:
     - name: http
-      port: 3002
+      port: 3004
       targetPort: 3000

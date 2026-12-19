@@ -9,7 +9,8 @@ COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
 RUN npm run build && node record-metrics.mjs
 
-FROM node:22-alpine AS runner
+# Target 1: Standard Next.js Node (TS) production server
+FROM node:22-alpine AS runner-node
 WORKDIR /app
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
@@ -18,7 +19,14 @@ ENV HOSTNAME=0.0.0.0
 
 COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
-COPY --from=builder /app/build-metrics.json ./build-metrics.json
+COPY --from=builder /app/build-metrics-node.json ./build-metrics.json
 
 EXPOSE 3000
 CMD ["node", "server.js"]
+
+# Target 2: Experimental Next.js Go production server (Switchyard)
+FROM runner-node AS runner-goserver
+ENV __NEXT_EXPERIMENTAL_SWITCHYARD=1
+
+COPY --from=builder /app/.switchyard/switchyard-linux-arm64 ./node_modules/next/dist/server/switchyard/switchyard-linux-arm64
+COPY --from=builder /app/build-metrics-goserver.json ./build-metrics.json

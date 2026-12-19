@@ -1,5 +1,12 @@
 node_modules/
 .next/
+.switchyard/
+.gocache/
+apps/*/.switchyard/
 scripts/loadgen/loadgen
 .DS_Store
 *.log
+video/
+*.mp4
+*.mov
+*.wav

@@ -1,0 +1,192 @@
+{
+  "ts_node": {
+    "runtime": "ts",
+    "go_binary_bytes": 0,
+    "api_artifact_bytes": 711469,
+    "standalone_node_modules_bytes": 60647811,
+    "server": "node",
+    "switchyard_binary_bytes": 0,
+    "standalone_bundle_bytes": 61499672,
+    "app_unpacked_bytes": 66211840,
+    "image_name": "localhost/nextjs-ts-node:bench",
+    "oci_image_bytes": 85301782,
+    "app_cold_start_trials": [
+      {
+        "health_ms": 1399.02,
+        "first_api_ms": 1504.46
+      },
+      {
+        "health_ms": 1025.24,
+        "first_api_ms": 1141.18
+      },
+      {
+        "health_ms": 1009.58,
+        "first_api_ms": 1112.32
+      }
+    ],
+    "app_cold_start_health_avg_ms": 1144.61,
+    "app_cold_start_first_api_avg_ms": 1252.65,
+    "k8s_pod_boot_trials": [
+      {
+        "trial": 1,
+        "pod_ready_ms": 2143.64,
+        "lb_first_response_ms": 2227.54
+      },
+      {
+        "trial": 2,
+        "pod_ready_ms": 1799.61,
+        "lb_first_response_ms": 2184.97
+      },
+      {
+        "trial": 3,
+        "pod_ready_ms": 1822.27,
+        "lb_first_response_ms": 2159.78
+      }
+    ],
+    "k8s_pod_ready_avg_ms": 1921.84,
+    "k8s_lb_first_response_avg_ms": 2190.76
+  },
+  "ts_go": {
+    "runtime": "ts",
+    "go_binary_bytes": 0,
+    "api_artifact_bytes": 711469,
+    "standalone_node_modules_bytes": 60647811,
+    "server": "goserver",
+    "switchyard_binary_bytes": 10151640,
+    "standalone_bundle_bytes": 71651312,
+    "app_unpacked_bytes": 76365824,
+    "image_name": "localhost/nextjs-ts-goserver:bench",
+    "oci_image_bytes": 90859424,
+    "app_cold_start_trials": [
+      {
+        "health_ms": 1447.71,
+        "first_api_ms": 1540.19
+      },
+      {
+        "health_ms": 1110.16,
+        "first_api_ms": 1281.02
+      },
+      {
+        "health_ms": 1186.12,
+        "first_api_ms": 1286.23
+      }
+    ],
+    "app_cold_start_health_avg_ms": 1248,
+    "app_cold_start_first_api_avg_ms": 1369.15,
+    "k8s_pod_boot_trials": [
+      {
+        "trial": 1,
+        "pod_ready_ms": 2266.29,
+        "lb_first_response_ms": 2415.2
+      },
+      {
+        "trial": 2,
+        "pod_ready_ms": 1766.91,
+        "lb_first_response_ms": 3904.15
+      },
+      {
+        "trial": 3,
+        "pod_ready_ms": 2024.06,
+        "lb_first_response_ms": 2173.21
+      }
+    ],
+    "k8s_pod_ready_avg_ms": 2019.09,
+    "k8s_lb_first_response_avg_ms": 2830.85
+  },
+  "go_node": {
+    "runtime": "go",
+    "go_binary_name": "go-routes-cda1d33b0dc6f95c15fee2d2ef614546",
+    "go_binary_bytes": 8273013,
+    "api_artifact_bytes": 8274068,
+    "standalone_node_modules_bytes": 60484729,
+    "server": "node",
+    "switchyard_binary_bytes": 0,
+    "standalone_bundle_bytes": 69273676,
+    "app_unpacked_bytes": 73891840,
+    "image_name": "localhost/nextjs-go-node:bench",
+    "oci_image_bytes": 89732526,
+    "app_cold_start_trials": [
+      {
+        "health_ms": 1226.5,
+        "first_api_ms": 1289.63
+      },
+      {
+        "health_ms": 926.95,
+        "first_api_ms": 932.35
+      },
+      {
+        "health_ms": 1004.16,
+        "first_api_ms": 1012.03
+      }
+    ],
+    "app_cold_start_health_avg_ms": 1052.54,
+    "app_cold_start_first_api_avg_ms": 1078,
+    "k8s_pod_boot_trials": [
+      {
+        "trial": 1,
+        "pod_ready_ms": 2479.19,
+        "lb_first_response_ms": 3139.54
+      },
+      {
+        "trial": 2,
+        "pod_ready_ms": 2149.76,
+        "lb_first_response_ms": 4268.58
+      },
+      {
+        "trial": 3,
+        "pod_ready_ms": 1806.16,
+        "lb_first_response_ms": 3916.55
+      }
+    ],
+    "k8s_pod_ready_avg_ms": 2145.04,
+    "k8s_lb_first_response_avg_ms": 3774.89
+  },
+  "go_go": {
+    "runtime": "go",
+    "go_binary_name": "go-routes-cda1d33b0dc6f95c15fee2d2ef614546",
+    "go_binary_bytes": 8273013,
+    "api_artifact_bytes": 8274068,
+    "standalone_node_modules_bytes": 60484729,
+    "server": "goserver",
+    "switchyard_binary_bytes": 10151640,
+    "standalone_bundle_bytes": 79425316,
+    "app_unpacked_bytes": 84045824,
+    "image_name": "localhost/nextjs-go-goserver:bench",
+    "oci_image_bytes": 95290223,
+    "app_cold_start_trials": [
+      {
+        "health_ms": 1234.87,
+        "first_api_ms": 1298.33
+      },
+      {
+        "health_ms": 1038.34,
+        "first_api_ms": 1105.55
+      },
+      {
+        "health_ms": 900.71,
+        "first_api_ms": 910.01
+      }
+    ],
+    "app_cold_start_health_avg_ms": 1057.97,
+    "app_cold_start_first_api_avg_ms": 1104.63,
+    "k8s_pod_boot_trials": [
+      {
+        "trial": 1,
+        "pod_ready_ms": 1843.99,
+        "lb_first_response_ms": 2179.3
+      },
+      {
+        "trial": 2,
+        "pod_ready_ms": 1834.2,
+        "lb_first_response_ms": 2174.01
+      },
+      {
+        "trial": 3,
+        "pod_ready_ms": 2361.39,
+        "lb_first_response_ms": 3177.42
+      }
+    ],
+    "k8s_pod_ready_avg_ms": 2013.19,
+    "k8s_lb_first_response_avg_ms": 2510.24
+  }
+}
